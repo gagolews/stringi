@@ -13,13 +13,9 @@ jobs:
     - uses: actions/checkout@v4
     - name: Install dependencies
       run: |
-        sudo apt-get update -qq
-        # https://cran.r-project.org/bin/linux/ubuntu/
-        sudo apt install --no-install-recommends software-properties-common dirmngr
-        sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E298A3A825C0D65DFD57CBB651716619E084DAB9
-        sudo add-apt-repository "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
+        sudo apt-get update
         sudo apt-get -y upgrade
-        sudo apt-get -y install libcurl4-openssl-dev r-base-dev devscripts
+        sudo apt-get -y install libcurl4-openssl-dev r-base-dev devscripts libicu-dev language-pack-pl
         sudo Rscript -e "install.packages(c('tinytest', 'Rcpp'))"
     - name: Install stringi
       run: |

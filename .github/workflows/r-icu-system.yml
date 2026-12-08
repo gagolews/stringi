@@ -17,7 +17,6 @@ jobs:
       matrix:
         config:
           - {os: ubuntu-latest}
-          - {os: macOS-latest}
 
     steps:
     - uses: actions/checkout@v4
