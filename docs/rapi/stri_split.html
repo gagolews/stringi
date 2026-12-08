@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_split.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_split: Split a String By Pattern Matches - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -500,116 +500,116 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c_d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c_d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">)</span>
+<span class="c1">## [1] "a" "b" "c" "d"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;&quot;  &quot;d&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "a" "b" "c" ""  "d"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span><span class="w"> </span><span class="c1"># &#39;a&#39; &amp; remainder</span>
+<span class="c1">## [1] "a" "b" "c" "d"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span><span class="w"> </span><span class="c1"># 'a' &amp; remainder</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot;      &quot;b_c__d&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w"> </span><span class="c1"># &#39;a&#39; &amp; &#39;b&#39; only</span>
+<span class="c1">## [1] "a"      "b_c__d"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w"> </span><span class="c1"># 'a' &amp; 'b' only</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "a" "b"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "a" "b" "c" "d"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">&#39;a_b_c__d&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">)</span>
+<span class="c1">## [1] "a" "b" "c" ""</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="s">'a_b_c__d'</span><span class="p">,</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot; NA  &quot;d&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab_c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d_ef_g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "a" "b" "c" NA  "d"</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab_c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d_ef_g'</span><span class="p">,</span><span class="w"> </span><span class="s">'h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;ab&quot;</span>
+<span class="c1">## [1] "ab"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;d&quot;</span>
+<span class="c1">## [1] "d"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;h&quot;</span>
+<span class="c1">## [1] "h"</span>
 <span class="c1">## </span>
 <span class="c1">## [[4]]</span>
 <span class="c1">## character(0)</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab_c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d_ef_g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab_c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d_ef_g'</span><span class="p">,</span><span class="w"> </span><span class="s">'h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;ab&quot; &quot;c&quot; </span>
+<span class="c1">## [1] "ab" "c" </span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;d&quot;  &quot;ef&quot;</span>
+<span class="c1">## [1] "d"  "ef"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;h&quot;</span>
+<span class="c1">## [1] "h"</span>
 <span class="c1">## </span>
 <span class="c1">## [[4]]</span>
 <span class="c1">## character(0)</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab_c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d_ef_g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab_c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d_ef_g'</span><span class="p">,</span><span class="w"> </span><span class="s">'h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">'_'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">tokens_only</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;ab&quot; &quot;c&quot; </span>
+<span class="c1">## [1] "ab" "c" </span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;d&quot;  &quot;ef&quot; &quot;g&quot; </span>
+<span class="c1">## [1] "d"  "ef" "g" </span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;h&quot;</span>
+<span class="c1">## [1] "h"</span>
 <span class="c1">## </span>
 <span class="c1">## [[4]]</span>
 <span class="c1">## character(0)</span>
-<span></span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab,c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d,ef,g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;,h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
+<span></span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab,c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d,ef,g'</span><span class="p">,</span><span class="w"> </span><span class="s">',h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">','</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
 <span></span><span class="c1">##      [,1] [,2] [,3] [,4]</span>
-<span class="c1">## [1,] &quot;ab&quot; &quot;d&quot;  &quot;h&quot;  NA  </span>
-<span class="c1">## [2,] &quot;c&quot;  &quot;ef&quot; NA   NA  </span>
-<span class="c1">## [3,] NA   &quot;g&quot;  NA   NA</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab,c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d,ef,g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;,h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1,] "ab" "d"  "h"  NA  </span>
+<span class="c1">## [2,] "c"  "ef" NA   NA  </span>
+<span class="c1">## [3,] NA   "g"  NA   NA</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab,c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d,ef,g'</span><span class="p">,</span><span class="w"> </span><span class="s">',h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">','</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1] [,2] [,3]</span>
-<span class="c1">## [1,] &quot;ab&quot; &quot;c&quot;  &quot;&quot;  </span>
-<span class="c1">## [2,] &quot;d&quot;  &quot;ef&quot; &quot;g&quot; </span>
-<span class="c1">## [3,] &quot;&quot;   &quot;h&quot;  &quot;&quot;  </span>
-<span class="c1">## [4,] &quot;&quot;   &quot;&quot;   &quot;&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab,c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d,ef,g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;,h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1,] "ab" "c"  ""  </span>
+<span class="c1">## [2,] "d"  "ef" "g" </span>
+<span class="c1">## [3,] ""   "h"  ""  </span>
+<span class="c1">## [4,] ""   ""   ""</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab,c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d,ef,g'</span><span class="p">,</span><span class="w"> </span><span class="s">',h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">','</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1] [,2] [,3]</span>
-<span class="c1">## [1,] &quot;ab&quot; &quot;c&quot;  &quot;&quot;  </span>
-<span class="c1">## [2,] &quot;d&quot;  &quot;ef&quot; &quot;g&quot; </span>
-<span class="c1">## [3,] NA   &quot;h&quot;  &quot;&quot;  </span>
-<span class="c1">## [4,] NA   &quot;&quot;   &quot;&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab,c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d,ef,g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;,h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1,] "ab" "c"  ""  </span>
+<span class="c1">## [2,] "d"  "ef" "g" </span>
+<span class="c1">## [3,] NA   "h"  ""  </span>
+<span class="c1">## [4,] NA   ""   ""</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab,c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d,ef,g'</span><span class="p">,</span><span class="w"> </span><span class="s">',h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">','</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1] [,2] [,3]</span>
-<span class="c1">## [1,] &quot;ab&quot; &quot;c&quot;  &quot;&quot;  </span>
-<span class="c1">## [2,] &quot;d&quot;  &quot;ef&quot; &quot;g&quot; </span>
-<span class="c1">## [3,] &quot;h&quot;  &quot;&quot;   &quot;&quot;  </span>
-<span class="c1">## [4,] &quot;&quot;   &quot;&quot;   &quot;&quot;</span>
-<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab,c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d,ef,g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;,h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">NA</span><span class="p">)</span>
+<span class="c1">## [1,] "ab" "c"  ""  </span>
+<span class="c1">## [2,] "d"  "ef" "g" </span>
+<span class="c1">## [3,] "h"  ""   ""  </span>
+<span class="c1">## [4,] ""   ""   ""</span>
+<span></span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab,c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d,ef,g'</span><span class="p">,</span><span class="w"> </span><span class="s">',h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span><span class="w"> </span><span class="s">','</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">NA</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1] [,2] [,3]</span>
-<span class="c1">## [1,] &quot;ab&quot; &quot;c&quot;  NA  </span>
-<span class="c1">## [2,] &quot;d&quot;  &quot;ef&quot; &quot;g&quot; </span>
-<span class="c1">## [3,] NA   &quot;h&quot;  NA  </span>
+<span class="c1">## [1,] "ab" "c"  NA  </span>
+<span class="c1">## [2,] "d"  "ef" "g" </span>
+<span class="c1">## [3,] NA   "h"  NA  </span>
 <span class="c1">## [4,] NA   NA   NA</span>
-<span></span><span class="nf">stri_split_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;ab,c&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;d,ef  ,  g&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;,  h&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="s">&#39;\\p{WHITE_SPACE}*,\\p{WHITE_SPACE}*&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span></span><span class="nf">stri_split_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'ab,c'</span><span class="p">,</span><span class="w"> </span><span class="s">'d,ef  ,  g'</span><span class="p">,</span><span class="w"> </span><span class="s">',  h'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">),</span>
+<span class="w">   </span><span class="s">'\\p{WHITE_SPACE}*,\\p{WHITE_SPACE}*'</span><span class="p">,</span><span class="w"> </span><span class="n">omit_empty</span><span class="o">=</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1] [,2] [,3]</span>
-<span class="c1">## [1,] &quot;ab&quot; &quot;c&quot;  &quot;&quot;  </span>
-<span class="c1">## [2,] &quot;d&quot;  &quot;ef&quot; &quot;g&quot; </span>
-<span class="c1">## [3,] NA   &quot;h&quot;  &quot;&quot;  </span>
-<span class="c1">## [4,] NA   &quot;&quot;   &quot;&quot;</span>
-<span></span><span class="nf">stri_split_charclass</span><span class="p">(</span><span class="s">&#39;Lorem ipsum dolor sit amet&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{WHITE_SPACE}&#39;</span><span class="p">)</span>
+<span class="c1">## [1,] "ab" "c"  ""  </span>
+<span class="c1">## [2,] "d"  "ef" "g" </span>
+<span class="c1">## [3,] NA   "h"  ""  </span>
+<span class="c1">## [4,] NA   ""   ""</span>
+<span></span><span class="nf">stri_split_charclass</span><span class="p">(</span><span class="s">'Lorem ipsum dolor sit amet'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{WHITE_SPACE}'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;Lorem&quot; &quot;ipsum&quot; &quot;dolor&quot; &quot;sit&quot;   &quot;amet&quot;</span>
-<span></span><span class="nf">stri_split_charclass</span><span class="p">(</span><span class="s">&#39; Lorem  ipsum dolor&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{WHITE_SPACE}&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">3</span><span class="p">,</span>
+<span class="c1">## [1] "Lorem" "ipsum" "dolor" "sit"   "amet"</span>
+<span></span><span class="nf">stri_split_charclass</span><span class="p">(</span><span class="s">' Lorem  ipsum dolor'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{WHITE_SPACE}'</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">=</span><span class="m">3</span><span class="p">,</span>
 <span class="w">   </span><span class="n">omit_empty</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;&quot;             &quot;Lorem&quot;        &quot; ipsum dolor&quot;</span>
+<span class="c1">## [1] ""             "Lorem"        " ipsum dolor"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;Lorem&quot; &quot;ipsum&quot; &quot;dolor&quot;</span>
-<span></span><span class="nf">stri_split_regex</span><span class="p">(</span><span class="s">&#39;Lorem ipsum dolor sit amet&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;\\p{Z}+&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># see also stri_split_charclass</span>
+<span class="c1">## [1] "Lorem" "ipsum" "dolor"</span>
+<span></span><span class="nf">stri_split_regex</span><span class="p">(</span><span class="s">'Lorem ipsum dolor sit amet'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'\\p{Z}+'</span><span class="p">)</span><span class="w"> </span><span class="c1"># see also stri_split_charclass</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;Lorem&quot; &quot;ipsum&quot; &quot;dolor&quot; &quot;sit&quot;   &quot;amet&quot;</span>
+<span class="c1">## [1] "Lorem" "ipsum" "dolor" "sit"   "amet"</span>
 </pre></div>
 </div>
 </section>
@@ -650,7 +650,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -691,9 +691,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

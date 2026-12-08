@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_join_list.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_join_list: Concatenate Strings in a List - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -391,11 +391,11 @@
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
 
-<span class="nf">stri_c_list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
+<span class="nf">stri_c_list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
 
-<span class="nf">stri_paste_list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
+<span class="nf">stri_paste_list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -445,29 +445,29 @@
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span>
-<span class="w">   </span><span class="nf">stri_extract_all_words</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;Lorem ipsum dolor sit amet.&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;Spam spam bacon sausage and spam.&#39;</span><span class="p">)),</span>
-<span class="n">sep</span><span class="o">=</span><span class="s">&#39;, &#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;Lorem, ipsum, dolor, sit, amet&quot;       </span>
-<span class="c1">## [2] &quot;Spam, spam, bacon, sausage, and, spam&quot;</span>
+<span class="w">   </span><span class="nf">stri_extract_all_words</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'Lorem ipsum dolor sit amet.'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'Spam spam bacon sausage and spam.'</span><span class="p">)),</span>
+<span class="n">sep</span><span class="o">=</span><span class="s">', '</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "Lorem, ipsum, dolor, sit, amet"       </span>
+<span class="c1">## [2] "Spam, spam, bacon, sausage, and, spam"</span>
 <span></span><span class="nf">stri_join_list</span><span class="p">(</span>
-<span class="w">   </span><span class="nf">stri_extract_all_words</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;Lorem ipsum dolor sit amet.&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;Spam spam bacon sausage and spam.&#39;</span><span class="p">)),</span>
-<span class="n">sep</span><span class="o">=</span><span class="s">&#39;, &#39;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&#39;. &#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;Lorem, ipsum, dolor, sit, amet. Spam, spam, bacon, sausage, and, spam&quot;</span>
+<span class="w">   </span><span class="nf">stri_extract_all_words</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'Lorem ipsum dolor sit amet.'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'Spam spam bacon sausage and spam.'</span><span class="p">)),</span>
+<span class="n">sep</span><span class="o">=</span><span class="s">', '</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">'. '</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "Lorem, ipsum, dolor, sit, amet. Spam, spam, bacon, sausage, and, spam"</span>
 <span></span><span class="nf">stri_join_list</span><span class="p">(</span>
 <span class="w">   </span><span class="nf">stri_extract_all_regex</span><span class="p">(</span>
-<span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;spam spam bacon&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123 456&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;spam 789 sausage&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;\\p{L}+&#39;</span>
+<span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="s">'spam spam bacon'</span><span class="p">,</span><span class="w"> </span><span class="s">'123 456'</span><span class="p">,</span><span class="w"> </span><span class="s">'spam 789 sausage'</span><span class="p">),</span><span class="w"> </span><span class="s">'\\p{L}+'</span>
 <span class="w">   </span><span class="p">),</span>
-<span class="n">sep</span><span class="o">=</span><span class="s">&#39;,&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;spam,spam,bacon&quot; NA                &quot;spam,sausage&quot;</span>
+<span class="n">sep</span><span class="o">=</span><span class="s">','</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "spam,spam,bacon" NA                "spam,sausage"</span>
 <span></span><span class="nf">stri_join_list</span><span class="p">(</span>
 <span class="w">   </span><span class="nf">stri_extract_all_regex</span><span class="p">(</span>
-<span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;spam spam bacon&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123 456&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;spam 789 sausage&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;\\p{L}+&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="s">'spam spam bacon'</span><span class="p">,</span><span class="w"> </span><span class="s">'123 456'</span><span class="p">,</span><span class="w"> </span><span class="s">'spam 789 sausage'</span><span class="p">),</span><span class="w"> </span><span class="s">'\\p{L}+'</span><span class="p">,</span>
 <span class="w">      </span><span class="n">omit_no_match</span><span class="o">=</span><span class="kc">TRUE</span>
 <span class="w">   </span><span class="p">),</span>
-<span class="n">sep</span><span class="o">=</span><span class="s">&#39;,&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&#39;; &#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;spam,spam,bacon; spam,sausage&quot;</span>
+<span class="n">sep</span><span class="o">=</span><span class="s">','</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">'; '</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "spam,spam,bacon; spam,sausage"</span>
 </pre></div>
 </div>
 </section>
@@ -508,7 +508,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -549,9 +549,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

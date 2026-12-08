@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_count.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_count: Count the Number of Pattern Occurrences - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -451,39 +451,39 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&#39;Lorem ipsum dolor sit amet, consectetur adipisicing elit.&#39;</span>
-<span class="nf">stri_count</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">fixed</span><span class="o">=</span><span class="s">&#39;dolor&#39;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">'Lorem ipsum dolor sit amet, consectetur adipisicing elit.'</span>
+<span class="nf">stri_count</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">fixed</span><span class="o">=</span><span class="s">'dolor'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 1</span>
-<span></span><span class="nf">stri_count</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="o">=</span><span class="s">&#39;\\p{L}+&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="o">=</span><span class="s">'\\p{L}+'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 8</span>
-<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&#39; &#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">' '</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 7</span>
-<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;o&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">'o'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 4</span>
-<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;it&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">'it'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 2</span>
 <span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kc">letters</span><span class="p">)</span>
 <span></span><span class="c1">##  [1] 2 0 3 2 5 0 1 0 7 0 0 2 3 2 4 2 0 3 4 5 2 0 0 0 0 0</span>
-<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="s">&#39;babab&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;b&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="s">'babab'</span><span class="p">,</span><span class="w"> </span><span class="s">'b'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 3</span>
-<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;string&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_fixed</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="s">'123'</span><span class="p">),</span><span class="w"> </span><span class="s">'string'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 1 0</span>
-<span></span><span class="nf">stri_count_charclass</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;stRRRingi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;STrrrINGI&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Lu}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Zs}&#39;</span><span class="p">))</span>
+<span></span><span class="nf">stri_count_charclass</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'stRRRingi'</span><span class="p">,</span><span class="w"> </span><span class="s">'STrrrINGI'</span><span class="p">,</span><span class="w"> </span><span class="s">'123'</span><span class="p">),</span>
+<span class="w">   </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Lu}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Zs}'</span><span class="p">))</span>
 <span></span><span class="c1">## [1] 6 6 0</span>
-<span></span><span class="nf">stri_count_charclass</span><span class="p">(</span><span class="s">&#39; \t\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{WHITE_SPACE}&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># white space - binary property</span>
+<span></span><span class="nf">stri_count_charclass</span><span class="p">(</span><span class="s">' \t\n'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{WHITE_SPACE}'</span><span class="p">)</span><span class="w"> </span><span class="c1"># white space - binary property</span>
 <span></span><span class="c1">## [1] 3</span>
-<span></span><span class="nf">stri_count_charclass</span><span class="p">(</span><span class="s">&#39; \t\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Z}&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># white-space - general category (note the difference)</span>
+<span></span><span class="nf">stri_count_charclass</span><span class="p">(</span><span class="s">' \t\n'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Z}'</span><span class="p">)</span><span class="w"> </span><span class="c1"># white-space - general category (note the difference)</span>
 <span></span><span class="c1">## [1] 1</span>
-<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;(s|el)it&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">'(s|el)it'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 2</span>
-<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;i.i&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">'i.i'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 2</span>
-<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;.it&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">'.it'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 2</span>
-<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">&#39;bab baab baaab&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;b.*?b&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;b.b&#39;</span><span class="p">))</span>
+<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">'bab baab baaab'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'b.*?b'</span><span class="p">,</span><span class="w"> </span><span class="s">'b.b'</span><span class="p">))</span>
 <span></span><span class="c1">## [1] 3 2</span>
-<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;^(s|1)&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="s">'123'</span><span class="p">),</span><span class="w"> </span><span class="s">'^(s|1)'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 1 1</span>
 </pre></div>
 </div>
@@ -525,7 +525,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -566,9 +566,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

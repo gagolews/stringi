@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_match.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_match: Extract Regex Pattern Matches, Together with Capture Groups - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -397,7 +397,7 @@
 
 <span class="nf">stri_match_last</span><span class="p">(</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="p">)</span>
 
-<span class="nf">stri_match</span><span class="p">(</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;first&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;all&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;last&quot;</span><span class="p">))</span>
+<span class="nf">stri_match</span><span class="p">(</span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"first"</span><span class="p">,</span><span class="w"> </span><span class="s">"all"</span><span class="p">,</span><span class="w"> </span><span class="s">"last"</span><span class="p">))</span>
 
 <span class="nf">stri_match_all_regex</span><span class="p">(</span>
 <span class="w">  </span><span class="n">str</span><span class="p">,</span>
@@ -486,89 +486,89 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="s">&#39;breakfast=eggs, lunch=pizza, dessert=icecream&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;(\\w+)=(\\w+)&#39;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="s">'breakfast=eggs, lunch=pizza, dessert=icecream'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'(\\w+)=(\\w+)'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
 <span class="c1">##      [,1]               [,2]        [,3]      </span>
-<span class="c1">## [1,] &quot;breakfast=eggs&quot;   &quot;breakfast&quot; &quot;eggs&quot;    </span>
-<span class="c1">## [2,] &quot;lunch=pizza&quot;      &quot;lunch&quot;     &quot;pizza&quot;   </span>
-<span class="c1">## [3,] &quot;dessert=icecream&quot; &quot;dessert&quot;   &quot;icecream&quot;</span>
-<span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;breakfast=eggs&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;lunch=pizza&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;no food here&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="s">&#39;(\\w+)=(\\w+)&#39;</span><span class="p">)</span>
+<span class="c1">## [1,] "breakfast=eggs"   "breakfast" "eggs"    </span>
+<span class="c1">## [2,] "lunch=pizza"      "lunch"     "pizza"   </span>
+<span class="c1">## [3,] "dessert=icecream" "dessert"   "icecream"</span>
+<span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'breakfast=eggs'</span><span class="p">,</span><span class="w"> </span><span class="s">'lunch=pizza'</span><span class="p">,</span><span class="w"> </span><span class="s">'no food here'</span><span class="p">),</span>
+<span class="w">   </span><span class="s">'(\\w+)=(\\w+)'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
 <span class="c1">##      [,1]             [,2]        [,3]  </span>
-<span class="c1">## [1,] &quot;breakfast=eggs&quot; &quot;breakfast&quot; &quot;eggs&quot;</span>
+<span class="c1">## [1,] "breakfast=eggs" "breakfast" "eggs"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
 <span class="c1">##      [,1]          [,2]    [,3]   </span>
-<span class="c1">## [1,] &quot;lunch=pizza&quot; &quot;lunch&quot; &quot;pizza&quot;</span>
+<span class="c1">## [1,] "lunch=pizza" "lunch" "pizza"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
 <span class="c1">##      [,1] [,2] [,3]</span>
 <span class="c1">## [1,] NA   NA   NA</span>
-<span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;breakfast=eggs;lunch=pizza&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;breakfast=bacon;lunch=spaghetti&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;no food here&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="s">&#39;(\\w+)=(\\w+)&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'breakfast=eggs;lunch=pizza'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'breakfast=bacon;lunch=spaghetti'</span><span class="p">,</span><span class="w"> </span><span class="s">'no food here'</span><span class="p">),</span>
+<span class="w">   </span><span class="s">'(\\w+)=(\\w+)'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
 <span class="c1">##      [,1]             [,2]        [,3]   </span>
-<span class="c1">## [1,] &quot;breakfast=eggs&quot; &quot;breakfast&quot; &quot;eggs&quot; </span>
-<span class="c1">## [2,] &quot;lunch=pizza&quot;    &quot;lunch&quot;     &quot;pizza&quot;</span>
+<span class="c1">## [1,] "breakfast=eggs" "breakfast" "eggs" </span>
+<span class="c1">## [2,] "lunch=pizza"    "lunch"     "pizza"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
 <span class="c1">##      [,1]              [,2]        [,3]       </span>
-<span class="c1">## [1,] &quot;breakfast=bacon&quot; &quot;breakfast&quot; &quot;bacon&quot;    </span>
-<span class="c1">## [2,] &quot;lunch=spaghetti&quot; &quot;lunch&quot;     &quot;spaghetti&quot;</span>
+<span class="c1">## [1,] "breakfast=bacon" "breakfast" "bacon"    </span>
+<span class="c1">## [2,] "lunch=spaghetti" "lunch"     "spaghetti"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
 <span class="c1">##      [,1] [,2] [,3]</span>
 <span class="c1">## [1,] NA   NA   NA</span>
-<span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;breakfast=eggs;lunch=pizza&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;breakfast=bacon;lunch=spaghetti&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;no food here&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="s">&#39;(?&lt;when&gt;\\w+)=(?&lt;what&gt;\\w+)&#39;</span><span class="p">)</span><span class="w">  </span><span class="c1"># named capture groups</span>
+<span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'breakfast=eggs;lunch=pizza'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'breakfast=bacon;lunch=spaghetti'</span><span class="p">,</span><span class="w"> </span><span class="s">'no food here'</span><span class="p">),</span>
+<span class="w">   </span><span class="s">'(?&lt;when&gt;\\w+)=(?&lt;what&gt;\\w+)'</span><span class="p">)</span><span class="w">  </span><span class="c1"># named capture groups</span>
 <span></span><span class="c1">## [[1]]</span>
 <span class="c1">##                       when        what   </span>
-<span class="c1">## [1,] &quot;breakfast=eggs&quot; &quot;breakfast&quot; &quot;eggs&quot; </span>
-<span class="c1">## [2,] &quot;lunch=pizza&quot;    &quot;lunch&quot;     &quot;pizza&quot;</span>
+<span class="c1">## [1,] "breakfast=eggs" "breakfast" "eggs" </span>
+<span class="c1">## [2,] "lunch=pizza"    "lunch"     "pizza"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
 <span class="c1">##                        when        what       </span>
-<span class="c1">## [1,] &quot;breakfast=bacon&quot; &quot;breakfast&quot; &quot;bacon&quot;    </span>
-<span class="c1">## [2,] &quot;lunch=spaghetti&quot; &quot;lunch&quot;     &quot;spaghetti&quot;</span>
+<span class="c1">## [1,] "breakfast=bacon" "breakfast" "bacon"    </span>
+<span class="c1">## [2,] "lunch=spaghetti" "lunch"     "spaghetti"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
 <span class="c1">##         when what</span>
 <span class="c1">## [1,] NA NA   NA</span>
-<span></span><span class="nf">stri_match_first_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;breakfast=eggs;lunch=pizza&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;breakfast=bacon;lunch=spaghetti&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;no food here&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="s">&#39;(\\w+)=(\\w+)&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_match_first_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'breakfast=eggs;lunch=pizza'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'breakfast=bacon;lunch=spaghetti'</span><span class="p">,</span><span class="w"> </span><span class="s">'no food here'</span><span class="p">),</span>
+<span class="w">   </span><span class="s">'(\\w+)=(\\w+)'</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1]              [,2]        [,3]   </span>
-<span class="c1">## [1,] &quot;breakfast=eggs&quot;  &quot;breakfast&quot; &quot;eggs&quot; </span>
-<span class="c1">## [2,] &quot;breakfast=bacon&quot; &quot;breakfast&quot; &quot;bacon&quot;</span>
+<span class="c1">## [1,] "breakfast=eggs"  "breakfast" "eggs" </span>
+<span class="c1">## [2,] "breakfast=bacon" "breakfast" "bacon"</span>
 <span class="c1">## [3,] NA                NA          NA</span>
-<span></span><span class="nf">stri_match_last_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;breakfast=eggs;lunch=pizza&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;breakfast=bacon;lunch=spaghetti&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;no food here&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="s">&#39;(\\w+)=(\\w+)&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_match_last_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'breakfast=eggs;lunch=pizza'</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'breakfast=bacon;lunch=spaghetti'</span><span class="p">,</span><span class="w"> </span><span class="s">'no food here'</span><span class="p">),</span>
+<span class="w">   </span><span class="s">'(\\w+)=(\\w+)'</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1]              [,2]    [,3]       </span>
-<span class="c1">## [1,] &quot;lunch=pizza&quot;     &quot;lunch&quot; &quot;pizza&quot;    </span>
-<span class="c1">## [2,] &quot;lunch=spaghetti&quot; &quot;lunch&quot; &quot;spaghetti&quot;</span>
+<span class="c1">## [1,] "lunch=pizza"     "lunch" "pizza"    </span>
+<span class="c1">## [2,] "lunch=spaghetti" "lunch" "spaghetti"</span>
 <span class="c1">## [3,] NA                NA      NA</span>
-<span></span><span class="nf">stri_match_first_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;abcd&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;:abcd&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;:abcd:&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;^(:)?([^:]*)(:)?$&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_match_first_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'abcd'</span><span class="p">,</span><span class="w"> </span><span class="s">':abcd'</span><span class="p">,</span><span class="w"> </span><span class="s">':abcd:'</span><span class="p">),</span><span class="w"> </span><span class="s">'^(:)?([^:]*)(:)?$'</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1]     [,2] [,3]   [,4]</span>
-<span class="c1">## [1,] &quot;abcd&quot;   NA   &quot;abcd&quot; NA  </span>
-<span class="c1">## [2,] &quot;:abcd&quot;  &quot;:&quot;  &quot;abcd&quot; NA  </span>
-<span class="c1">## [3,] &quot;:abcd:&quot; &quot;:&quot;  &quot;abcd&quot; &quot;:&quot;</span>
-<span></span><span class="nf">stri_match_first_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;abcd&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;:abcd&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;:abcd:&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;^(:)?([^:]*)(:)?$&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">cg_missing</span><span class="o">=</span><span class="s">&#39;&#39;</span><span class="p">)</span>
+<span class="c1">## [1,] "abcd"   NA   "abcd" NA  </span>
+<span class="c1">## [2,] ":abcd"  ":"  "abcd" NA  </span>
+<span class="c1">## [3,] ":abcd:" ":"  "abcd" ":"</span>
+<span></span><span class="nf">stri_match_first_regex</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'abcd'</span><span class="p">,</span><span class="w"> </span><span class="s">':abcd'</span><span class="p">,</span><span class="w"> </span><span class="s">':abcd:'</span><span class="p">),</span><span class="w"> </span><span class="s">'^(:)?([^:]*)(:)?$'</span><span class="p">,</span><span class="w"> </span><span class="n">cg_missing</span><span class="o">=</span><span class="s">''</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1]     [,2] [,3]   [,4]</span>
-<span class="c1">## [1,] &quot;abcd&quot;   &quot;&quot;   &quot;abcd&quot; &quot;&quot;  </span>
-<span class="c1">## [2,] &quot;:abcd&quot;  &quot;:&quot;  &quot;abcd&quot; &quot;&quot;  </span>
-<span class="c1">## [3,] &quot;:abcd:&quot; &quot;:&quot;  &quot;abcd&quot; &quot;:&quot;</span>
+<span class="c1">## [1,] "abcd"   ""   "abcd" ""  </span>
+<span class="c1">## [2,] ":abcd"  ":"  "abcd" ""  </span>
+<span class="c1">## [3,] ":abcd:" ":"  "abcd" ":"</span>
 <span></span><span class="c1"># Match all the pattern of the form XYX, including overlapping matches:</span>
-<span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="s">&#39;ACAGAGACTTTAGATAGAGAAGA&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;(?=(([ACGT])[ACGT]\\2))&#39;</span><span class="p">)[[</span><span class="m">1</span><span class="p">]][,</span><span class="m">2</span><span class="p">]</span>
-<span></span><span class="c1">##  [1] &quot;ACA&quot; &quot;AGA&quot; &quot;GAG&quot; &quot;AGA&quot; &quot;TTT&quot; &quot;AGA&quot; &quot;ATA&quot; &quot;AGA&quot; &quot;GAG&quot; &quot;AGA&quot; &quot;AGA&quot;</span>
+<span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="s">'ACAGAGACTTTAGATAGAGAAGA'</span><span class="p">,</span><span class="w"> </span><span class="s">'(?=(([ACGT])[ACGT]\\2))'</span><span class="p">)[[</span><span class="m">1</span><span class="p">]][,</span><span class="m">2</span><span class="p">]</span>
+<span></span><span class="c1">##  [1] "ACA" "AGA" "GAG" "AGA" "TTT" "AGA" "ATA" "AGA" "GAG" "AGA" "AGA"</span>
 <span></span><span class="c1"># Compare the above to:</span>
-<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&#39;ACAGAGACTTTAGATAGAGAAGA&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;([ACGT])[ACGT]\\1&#39;</span><span class="p">)</span>
+<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">'ACAGAGACTTTAGATAGAGAAGA'</span><span class="p">,</span><span class="w"> </span><span class="s">'([ACGT])[ACGT]\\1'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;ACA&quot; &quot;GAG&quot; &quot;TTT&quot; &quot;AGA&quot; &quot;AGA&quot; &quot;AGA&quot;</span>
+<span class="c1">## [1] "ACA" "GAG" "TTT" "AGA" "AGA" "AGA"</span>
 </pre></div>
 </div>
 </section>
@@ -609,7 +609,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -650,9 +650,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

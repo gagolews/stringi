@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_sort.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_sort: String Sorting - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -450,19 +450,19 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;hladny&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;chladny&#39;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&#39;pl_PL&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;chladny&quot; &quot;hladny&quot;</span>
-<span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;hladny&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;chladny&#39;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&#39;sk_SK&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;hladny&quot;  &quot;chladny&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'hladny'</span><span class="p">,</span><span class="w"> </span><span class="s">'chladny'</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">'pl_PL'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "chladny" "hladny"</span>
+<span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'hladny'</span><span class="p">,</span><span class="w"> </span><span class="s">'chladny'</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">'sk_SK'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "hladny"  "chladny"</span>
 <span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">sample</span><span class="p">(</span><span class="kc">LETTERS</span><span class="p">))</span>
-<span></span><span class="c1">##  [1] &quot;A&quot; &quot;B&quot; &quot;C&quot; &quot;D&quot; &quot;E&quot; &quot;F&quot; &quot;G&quot; &quot;H&quot; &quot;I&quot; &quot;J&quot; &quot;K&quot; &quot;L&quot; &quot;M&quot; &quot;N&quot; &quot;O&quot; &quot;P&quot; &quot;Q&quot; &quot;R&quot; &quot;S&quot;</span>
-<span class="c1">## [20] &quot;T&quot; &quot;U&quot; &quot;V&quot; &quot;W&quot; &quot;X&quot; &quot;Y&quot; &quot;Z&quot;</span>
+<span></span><span class="c1">##  [1] "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" "Q" "R" "S"</span>
+<span class="c1">## [20] "T" "U" "V" "W" "X" "Y" "Z"</span>
 <span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">101</span><span class="p">,</span><span class="w"> </span><span class="m">11</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">))</span><span class="w">  </span><span class="c1"># lexicographic order</span>
-<span></span><span class="c1">## [1] &quot;1&quot;   &quot;10&quot;  &quot;100&quot; &quot;101&quot; &quot;11&quot;  &quot;2&quot;</span>
+<span></span><span class="c1">## [1] "1"   "10"  "100" "101" "11"  "2"</span>
 <span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">101</span><span class="p">,</span><span class="w"> </span><span class="m">11</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">),</span><span class="w"> </span><span class="n">numeric</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># OK for integers</span>
-<span></span><span class="c1">## [1] &quot;1&quot;   &quot;2&quot;   &quot;10&quot;  &quot;11&quot;  &quot;100&quot; &quot;101&quot;</span>
+<span></span><span class="c1">## [1] "1"   "2"   "10"  "11"  "100" "101"</span>
 <span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">0.25</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">-2</span><span class="p">,</span><span class="w"> </span><span class="m">-3</span><span class="p">),</span><span class="w"> </span><span class="n">numeric</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># incorrect</span>
-<span></span><span class="c1">## [1] &quot;-1&quot;   &quot;-2&quot;   &quot;-3&quot;   &quot;0.5&quot;  &quot;0.25&quot; &quot;1&quot;</span>
+<span></span><span class="c1">## [1] "-1"   "-2"   "-3"   "0.5"  "0.25" "1"</span>
 </pre></div>
 </div>
 </section>
@@ -503,7 +503,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -545,11 +545,11 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

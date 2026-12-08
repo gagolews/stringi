@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/weave/regular_expressions.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Regular Expressions - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -386,7 +386,7 @@
           <section class="tex2jax_ignore mathjax_ignore" id="regular-expressions">
 <span id="sec-regex"></span><h1>Regular Expressions<a class="headerlink" href="#regular-expressions" title="Link to this heading">¶</a></h1>
 <blockquote>
-<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
+<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
 </div></blockquote>
 <p>Regular expressions (regexes) provide concise grammar for
 defining systematic patterns that can be sought in character strings.
@@ -396,11 +396,11 @@ substrings that can be interpreted as real numbers (with or without
 fractional parts, also in scientific notation), telephone numbers, email
 addresses, or URLs.</p>
 <p>Theoretically, the concept of regular pattern matching dates back to the
-so-called regular languages and finite state automata <span id="id3">[<a class="reference internal" href="../z_bibliography.html#id26" title="Kleene, S.C. (1951).  Representation of events in nerve nets and finite automata. Technical Report RM-704, The RAND Corporation, Santa Monica, CA. URL https://www.rand.org/content/dam/rand/pubs/research_memoranda/2008/RM704.pdf.">6</a>]</span>, see
-also <span id="id4">[<a class="reference internal" href="../z_bibliography.html#id29" title="Hopcroft, J.E. and Ullman, J.D. (1979).  Introduction to Automata Theory, Languages, and Computation. Addison-Wesley.">5</a>]</span> and <span id="id5">[<a class="reference internal" href="../z_bibliography.html#id27" title="Rabin, M. and Scott, D. (1959).  Finite automata and their decision problems. IBM Journal of Research and Development, 3:114–125.">9</a>]</span>. Regexes in the form
+so-called regular languages and finite state automata <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../z_bibliography.html#id26" title="Kleene, S.C. (1951).  Representation of events in nerve nets and finite automata. Technical Report RM-704, The RAND Corporation, Santa Monica, CA. URL https://www.rand.org/content/dam/rand/pubs/research_memoranda/2008/RM704.pdf.">6</a>]</span>, see
+also <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../z_bibliography.html#id29" title="Hopcroft, J.E. and Ullman, J.D. (1979).  Introduction to Automata Theory, Languages, and Computation. Addison-Wesley.">5</a>]</span> and <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../z_bibliography.html#id27" title="Rabin, M. and Scott, D. (1959).  Finite automata and their decision problems. IBM Journal of Research and Development, 3:114–125.">9</a>]</span>. Regexes in the form
 as we know it today
 have already been present in one of the pre-Unix implementations of the
-command-line text editor <em>qed</em> (<span id="id6">[<a class="reference internal" href="../z_bibliography.html#id28" title="Ritchie, D.M. and Thompson, K.L. (1970).  QED text editor. Technical Report 70107-002, Bell Telephone Laboratories, Inc. URL: https://wayback.archive-it.org/all/20150203071645/http://cm.bell-labs.com/cm/cs/who/dmr/qedman.pdf.">10</a>]</span>; the predecessor of the
+command-line text editor <em>qed</em> (<span class="bibtex-citation" id="id6">[<a class="reference internal" href="../z_bibliography.html#id28" title="Ritchie, D.M. and Thompson, K.L. (1970).  QED text editor. Technical Report 70107-002, Bell Telephone Laboratories, Inc. URL: https://wayback.archive-it.org/all/20150203071645/http://cm.bell-labs.com/cm/cs/who/dmr/qedman.pdf.">10</a>]</span>; the predecessor of the
 well-known <em>sed</em>).</p>
 <p>Base R gives access to two different regex matching engines (via
 functions such as <code class="docutils literal notranslate"><span class="pre">gregexpr()</span></code> and <code class="docutils literal notranslate"><span class="pre">grep()</span></code>):</p>
@@ -430,7 +430,7 @@ text editors and development environments
 <a class="reference external" href="https://code.visualstudio.com/"><em>VSCode</em></a>,
 and <a class="reference external" href="https://www.rstudio.com/products/rstudio/"><em>RStudio</em></a>) support finding or replacing patterns with
 regexes. Therefore, they should be amongst the instruments at every data
-scientist’s disposal. One general introduction to regexes is <span id="id7">[<a class="reference internal" href="../z_bibliography.html#id25" title="Friedl, J.E.F. (2006).  Mastering Regular Expressions. O'Reilly.">1</a>]</span>.
+scientist’s disposal. One general introduction to regexes is <span class="bibtex-citation" id="id7">[<a class="reference internal" href="../z_bibliography.html#id25" title="Friedl, J.E.F. (2006).  Mastering Regular Expressions. O'Reilly.">1</a>]</span>.
 The <em>ICU</em> flavour is summarised at
 <a class="reference external" href="https://unicode-org.github.io/icu/userguide/strings/regexp.html">https://unicode-org.github.io/icu/userguide/strings/regexp.html</a>.</p>
 <p>Below we provide a concise yet comprehensive introduction to the topic
@@ -504,7 +504,7 @@ straightforward.</p>
 </div></blockquote>
 <p>Any regular expression that doesn’t contain the above behaves like a
 fixed pattern:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">&quot;spam, eggs, spam, bacon, sausage, and spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">"spam, eggs, spam, bacon, sausage, and spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">)</span>
 <span class="c1">## [1] 3</span>
 </pre></div>
 </div>
@@ -512,7 +512,7 @@ fixed pattern:</p>
 points, “<code class="docutils literal notranslate"><span class="pre">s</span></code>” followed by “<code class="docutils literal notranslate"><span class="pre">p</span></code>”, then by “<code class="docutils literal notranslate"><span class="pre">a</span></code>”, and ending with “<code class="docutils literal notranslate"><span class="pre">m</span></code>”.</p>
 <p>However, this time the case insensitive mode fully supports Unicode
 matching<a class="footnote-reference brackets" href="#footequivalent" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_detect_regex</span><span class="p">(</span><span class="s">&quot;groß&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;GROSS&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_detect_regex</span><span class="p">(</span><span class="s">"groß"</span><span class="p">,</span><span class="w"> </span><span class="s">"GROSS"</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
 </pre></div>
 </div>
@@ -521,7 +521,7 @@ expression – so that it is treated literally – we’ll need to escape
 it with a backslash, “&quot;. Yet, the backlash itself has a special
 meaning to R, see <code class="docutils literal notranslate"><span class="pre">help(&quot;Quotes&quot;)</span></code>. Therefore it needs to be preceded by
 another backslash.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">&quot;spam...&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\.&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1"># &quot;\\&quot; is a way to input a single \</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">"spam..."</span><span class="p">,</span><span class="w"> </span><span class="s">"\\."</span><span class="p">)</span><span class="w">   </span><span class="c1"># "\\" is a way to input a single \</span>
 <span class="c1">## [1] 3</span>
 </pre></div>
 </div>
@@ -532,10 +532,10 @@ since R 4.0 we can also input the so-called literal strings like
 <section id="matching-any-character">
 <h3>Matching Any Character<a class="headerlink" href="#matching-any-character" title="Link to this heading">¶</a></h3>
 <p>The (unescaped) dot, “<code class="docutils literal notranslate"><span class="pre">.</span></code>”, matches any code point except the newline.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;Spam, ham,\njam, SPAM, eggs, and spam&quot;</span>
-<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;..am&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"Spam, ham,\njam, SPAM, eggs, and spam"</span>
+<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"..am"</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;Spam&quot; &quot; ham&quot; &quot;SPAM&quot; &quot;spam&quot;</span>
+<span class="c1">## [1] "Spam" " ham" "SPAM" "spam"</span>
 </pre></div>
 </div>
 <p>The above matches non-overlapping length-4 substrings that end with
@@ -544,9 +544,9 @@ since R 4.0 we can also input the so-called literal strings like
 need to maintain compatibility with tools such as <em>grep</em> (when
 searching within text files in a line-by-line manner). This behaviour
 can be altered by setting the <code class="docutils literal notranslate"><span class="pre">dot_all</span></code> option to <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;..am&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">dot_all</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"..am"</span><span class="p">,</span><span class="w"> </span><span class="n">dot_all</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;Spam&quot;  &quot; ham&quot;  &quot;\njam&quot; &quot;SPAM&quot;  &quot;spam&quot;</span>
+<span class="c1">## [1] "Spam"  " ham"  "\njam" "SPAM"  "spam"</span>
 </pre></div>
 </div>
 </section>
@@ -556,9 +556,9 @@ can be altered by setting the <code class="docutils literal notranslate"><span c
 a pair of square brackets. For instance, “<code class="docutils literal notranslate"><span class="pre">[abc]</span></code>” denotes the set
 <span class="math notranslate nohighlight">\(\{\mathtt{a},\mathtt{b},\mathtt{c}\}\)</span> – such a regular expression
 matches one (and only one) symbol from this set. Moreover, in:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[hj]am&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"[hj]am"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;ham&quot; &quot;jam&quot;</span>
+<span class="c1">## [1] "ham" "jam"</span>
 </pre></div>
 </div>
 <p>the “<code class="docutils literal notranslate"><span class="pre">[hj]am</span></code>” regex matches: “<code class="docutils literal notranslate"><span class="pre">h</span></code>” or “<code class="docutils literal notranslate"><span class="pre">j</span></code>”, followed by “<code class="docutils literal notranslate"><span class="pre">a</span></code>”,
@@ -585,10 +585,10 @@ backslash or a square bracket.</p>
 complement. Hence, “<code class="docutils literal notranslate"><span class="pre">[^abc]</span></code>” matches any code point except “<code class="docutils literal notranslate"><span class="pre">a</span></code>”,
 “<code class="docutils literal notranslate"><span class="pre">b</span></code>”, and “<code class="docutils literal notranslate"><span class="pre">c</span></code>”. Here is an example where we seek any substring that
 consists of 3 non-spaces.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;Nobody expects the Spanish Inquisition!&quot;</span>
-<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[^ ][^ ][^ ]&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"Nobody expects the Spanish Inquisition!"</span>
+<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"[^ ][^ ][^ ]"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;Nob&quot; &quot;ody&quot; &quot;exp&quot; &quot;ect&quot; &quot;the&quot; &quot;Spa&quot; &quot;nis&quot; &quot;Inq&quot; &quot;uis&quot; &quot;iti&quot; &quot;on!&quot;</span>
+<span class="c1">##  [1] "Nob" "ody" "exp" "ect" "the" "Spa" "nis" "Inq" "uis" "iti" "on!"</span>
 </pre></div>
 </div>
 </section>
@@ -603,10 +603,10 @@ control characters), we were used to relying on specific code ranges;
 e.g., “<code class="docutils literal notranslate"><span class="pre">[a-z]</span></code>” denotes the set comprised of all characters with codes
 between U+0061 and U+007A, i.e., lowercase letters of the English
 (Latin) alphabet.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&quot;In 2020, Gągolewski had fun once.&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[0-9A-Za-z]&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">"In 2020, Gągolewski had fun once."</span><span class="p">,</span><span class="w"> </span><span class="s">"[0-9A-Za-z]"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;I&quot; &quot;n&quot; &quot;2&quot; &quot;0&quot; &quot;2&quot; &quot;0&quot; &quot;G&quot; &quot;g&quot; &quot;o&quot; &quot;l&quot; &quot;e&quot; &quot;w&quot; &quot;s&quot; &quot;k&quot; &quot;i&quot; &quot;h&quot; &quot;a&quot; &quot;d&quot;</span>
-<span class="c1">## [19] &quot;f&quot; &quot;u&quot; &quot;n&quot; &quot;o&quot; &quot;n&quot; &quot;c&quot; &quot;e&quot;</span>
+<span class="c1">##  [1] "I" "n" "2" "0" "2" "0" "G" "g" "o" "l" "e" "w" "s" "k" "i" "h" "a" "d"</span>
+<span class="c1">## [19] "f" "u" "n" "o" "n" "c" "e"</span>
 </pre></div>
 </div>
 <p>The above pattern denotes a union of 3 code ranges: digits and ASCII
@@ -622,26 +622,26 @@ thought of as a character’s class, see
 <a class="reference external" href="https://unicode.org/reports/tr44/">Unicode Standard Annex #44: {U}nicode Character Database</a>. Sets of characters
 from each category can be referred to, amongst others, by using the
 “<code class="docutils literal notranslate"><span class="pre">\p{category}</span></code>” (or, equivalently, “<code class="docutils literal notranslate"><span class="pre">[\p{category}]</span></code>”) syntax:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;aąbßÆAĄB你123,.;&#39;! \t-+=[]©←→”„²³¾&quot;</span>
-<span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;\\p{L}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\p{Ll}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\p{Lu}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\p{N}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\p{P}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\p{S}&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"aąbßÆAĄB你123,.;'! \t-+=[]©←→”„²³¾"</span>
+<span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"\\p{L}"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\p{Ll}"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\p{Lu}"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\p{N}"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\p{P}"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\p{S}"</span><span class="p">)</span>
 <span class="nf">structure</span><span class="p">(</span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">),</span><span class="w"> </span><span class="n">names</span><span class="o">=</span><span class="n">p</span><span class="p">)</span>
 <span class="c1">## $`\\p{L}`</span>
-<span class="c1">## [1] &quot;a&quot;  &quot;ą&quot;  &quot;b&quot;  &quot;ß&quot;  &quot;Æ&quot;  &quot;A&quot;  &quot;Ą&quot;  &quot;B&quot;  &quot;你&quot;</span>
+<span class="c1">## [1] "a"  "ą"  "b"  "ß"  "Æ"  "A"  "Ą"  "B"  "你"</span>
 <span class="c1">## </span>
 <span class="c1">## $`\\p{Ll}`</span>
-<span class="c1">## [1] &quot;a&quot; &quot;ą&quot; &quot;b&quot; &quot;ß&quot;</span>
+<span class="c1">## [1] "a" "ą" "b" "ß"</span>
 <span class="c1">## </span>
 <span class="c1">## $`\\p{Lu}`</span>
-<span class="c1">## [1] &quot;Æ&quot; &quot;A&quot; &quot;Ą&quot; &quot;B&quot;</span>
+<span class="c1">## [1] "Æ" "A" "Ą" "B"</span>
 <span class="c1">## </span>
 <span class="c1">## $`\\p{N}`</span>
-<span class="c1">## [1] &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot;²&quot; &quot;³&quot; &quot;¾&quot;</span>
+<span class="c1">## [1] "1" "2" "3" "²" "³" "¾"</span>
 <span class="c1">## </span>
 <span class="c1">## $`\\p{P}`</span>
-<span class="c1">##  [1] &quot;,&quot; &quot;.&quot; &quot;;&quot; &quot;&#39;&quot; &quot;!&quot; &quot;-&quot; &quot;[&quot; &quot;]&quot; &quot;”&quot; &quot;„&quot;</span>
+<span class="c1">##  [1] "," "." ";" "'" "!" "-" "[" "]" "”" "„"</span>
 <span class="c1">## </span>
 <span class="c1">## $`\\p{S}`</span>
-<span class="c1">## [1] &quot;+&quot; &quot;=&quot; &quot;©&quot; &quot;←&quot; &quot;→&quot;</span>
+<span class="c1">## [1] "+" "=" "©" "←" "→"</span>
 </pre></div>
 </div>
 <p>The above yield a match to: arbitrary letters, lowercase letters,
@@ -649,16 +649,16 @@ uppercase letters, numbers, punctuation marks, and symbols,
 respectively.</p>
 <p>Characters’ binary properties and scripts can also be referenced in a
 similar manner. Some other noteworthy classes include:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;\\w&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\d&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\s&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"\\w"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\d"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\s"</span><span class="p">)</span>
 <span class="nf">structure</span><span class="p">(</span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">),</span><span class="w"> </span><span class="n">names</span><span class="o">=</span><span class="n">p</span><span class="p">)</span>
 <span class="c1">## $`\\w`</span>
-<span class="c1">##  [1] &quot;a&quot;  &quot;ą&quot;  &quot;b&quot;  &quot;ß&quot;  &quot;Æ&quot;  &quot;A&quot;  &quot;Ą&quot;  &quot;B&quot;  &quot;你&quot; &quot;1&quot;  &quot;2&quot;  &quot;3&quot; </span>
+<span class="c1">##  [1] "a"  "ą"  "b"  "ß"  "Æ"  "A"  "Ą"  "B"  "你" "1"  "2"  "3" </span>
 <span class="c1">## </span>
 <span class="c1">## $`\\d`</span>
-<span class="c1">## [1] &quot;1&quot; &quot;2&quot; &quot;3&quot;</span>
+<span class="c1">## [1] "1" "2" "3"</span>
 <span class="c1">## </span>
 <span class="c1">## $`\\s`</span>
-<span class="c1">## [1] &quot; &quot;  &quot;\t&quot;</span>
+<span class="c1">## [1] " "  "\t"</span>
 </pre></div>
 </div>
 <p>These give: word characters, decimal digits (”<code class="docutils literal notranslate"><span class="pre">\p{Nd}</span></code>”), and spaces
@@ -677,29 +677,29 @@ character class corresponding to the <code class="docutils literal notranslate">
 (ISO C90), <code class="docutils literal notranslate"><span class="pre">ispunct()</span></code> tests for any printing character except for the
 space or a character for which <code class="docutils literal notranslate"><span class="pre">isalnum()</span></code> is true.</p>
 <p>Base R with <em>PCRE</em> yields on the current author’s machine:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;,./|\\&lt;&gt;?;:&#39;\&quot;[]{}-=_+()*&amp;^%$€#@!`~×‒„”&quot;</span>
-<span class="nf">regmatches</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">gregexpr</span><span class="p">(</span><span class="s">&quot;[[:punct:]]&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span><span class="w">  </span><span class="c1"># base R</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">",./|\\&lt;&gt;?;:'\"[]{}-=_+()*&amp;^%$€#@!`~×‒„”"</span>
+<span class="nf">regmatches</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">gregexpr</span><span class="p">(</span><span class="s">"[[:punct:]]"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span><span class="w">  </span><span class="c1"># base R</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;,&quot;  &quot;.&quot;  &quot;/&quot;  &quot;|&quot;  &quot;\\&quot; &quot;&lt;&quot;  &quot;&gt;&quot;  &quot;?&quot;  &quot;;&quot;  &quot;:&quot;  &quot;&#39;&quot;  &quot;\&quot;&quot; &quot;[&quot;  &quot;]&quot; </span>
-<span class="c1">## [15] &quot;{&quot;  &quot;}&quot;  &quot;-&quot;  &quot;=&quot;  &quot;_&quot;  &quot;+&quot;  &quot;(&quot;  &quot;)&quot;  &quot;*&quot;  &quot;&amp;&quot;  &quot;^&quot;  &quot;%&quot;  &quot;$&quot;  &quot;#&quot; </span>
-<span class="c1">## [29] &quot;@&quot;  &quot;!&quot;  &quot;`&quot;  &quot;~&quot;</span>
+<span class="c1">##  [1] ","  "."  "/"  "|"  "\\" "&lt;"  "&gt;"  "?"  ";"  ":"  "'"  "\"" "["  "]" </span>
+<span class="c1">## [15] "{"  "}"  "-"  "="  "_"  "+"  "("  ")"  "*"  "&amp;"  "^"  "%"  "$"  "#" </span>
+<span class="c1">## [29] "@"  "!"  "`"  "~"</span>
 </pre></div>
 </div>
 <p>However, the details of the characters’ belongingness to this class
 depend on the current locale. Therefore, the reader might obtain
 different results when calling the above.</p>
 <p><em>ICU</em>, on the other hand, always gives:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[[:punct:]]&quot;</span><span class="p">)</span><span class="w">    </span><span class="c1"># equivalently: \p{P}</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"[[:punct:]]"</span><span class="p">)</span><span class="w">    </span><span class="c1"># equivalently: \p{P}</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;,&quot;  &quot;.&quot;  &quot;/&quot;  &quot;\\&quot; &quot;?&quot;  &quot;;&quot;  &quot;:&quot;  &quot;&#39;&quot;  &quot;\&quot;&quot; &quot;[&quot;  &quot;]&quot;  &quot;{&quot;  &quot;}&quot;  &quot;-&quot; </span>
-<span class="c1">## [15] &quot;_&quot;  &quot;(&quot;  &quot;)&quot;  &quot;*&quot;  &quot;&amp;&quot;  &quot;%&quot;  &quot;#&quot;  &quot;@&quot;  &quot;!&quot;  &quot;‒&quot;  &quot;„&quot;  &quot;”&quot;</span>
+<span class="c1">##  [1] ","  "."  "/"  "\\" "?"  ";"  ":"  "'"  "\"" "["  "]"  "{"  "}"  "-" </span>
+<span class="c1">## [15] "_"  "("  ")"  "*"  "&amp;"  "%"  "#"  "@"  "!"  "‒"  "„"  "”"</span>
 </pre></div>
 </div>
 <p>Here, <code class="docutils literal notranslate"><span class="pre">[:punct:]</span></code> is merely a synonym for <code class="docutils literal notranslate"><span class="pre">\p{P}</span></code>. Further, <code class="docutils literal notranslate"><span class="pre">\p{S}</span></code>
 captures symbols:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\p{S}&quot;</span><span class="p">)</span><span class="w">         </span><span class="c1"># symbols</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"\\p{S}"</span><span class="p">)</span><span class="w">         </span><span class="c1"># symbols</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;|&quot; &quot;&lt;&quot; &quot;&gt;&quot; &quot;=&quot; &quot;+&quot; &quot;^&quot; &quot;$&quot; &quot;€&quot; &quot;`&quot; &quot;~&quot; &quot;×&quot;</span>
+<span class="c1">##  [1] "|" "&lt;" "&gt;" "=" "+" "^" "$" "€" "`" "~" "×"</span>
 </pre></div>
 </div>
 <p>We strongly recommend, wherever possible, using the portable
@@ -712,10 +712,10 @@ captures symbols:</p>
 <h3>Alternation Operator<a class="headerlink" href="#alternation-operator" title="Link to this heading">¶</a></h3>
 <p>The alternation operator, “<code class="docutils literal notranslate"><span class="pre">|</span></code>”, matches either its left or its right
 branch, for instance:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam, egg, ham, jam, algae, and an amalgam of spam, all al dente&quot;</span>
-<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam|ham&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam, egg, ham, jam, algae, and an amalgam of spam, all al dente"</span>
+<span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"spam|ham"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;spam&quot; &quot;ham&quot;  &quot;spam&quot;</span>
+<span class="c1">## [1] "spam" "ham"  "spam"</span>
 </pre></div>
 </div>
 <p>“<code class="docutils literal notranslate"><span class="pre">|</span></code>” has very low precedence. Therefore, if we wish to introduce an
@@ -740,26 +740,26 @@ is followed by the question mark – have a distinct meaning. In
 particular, “<code class="docutils literal notranslate"><span class="pre">(?#...)</span></code>” denotes a free-format comment that is ignored by
 the regex parser:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span>
-<span class="w">  </span><span class="s">&quot;(?# match &#39;sp&#39; or &#39;h&#39;)(sp|h)(?# and &#39;am&#39;)am|(?# or match &#39;egg&#39;)egg&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="s">"(?# match 'sp' or 'h')(sp|h)(?# and 'am')am|(?# or match 'egg')egg"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;spam&quot; &quot;egg&quot;  &quot;ham&quot;  &quot;spam&quot;</span>
+<span class="c1">## [1] "spam" "egg"  "ham"  "spam"</span>
 </pre></div>
 </div>
 <p>Nevertheless, constructing more sophisticated regexes by concatenating
 subfragments thereof may sometimes be more readable:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span>
 <span class="w">  </span><span class="nf">stri_join</span><span class="p">(</span>
-<span class="w">      </span><span class="s">&quot;(sp|h)&quot;</span><span class="p">,</span><span class="w">   </span><span class="c1"># match either &#39;sp&#39; or &#39;h&#39;</span>
-<span class="w">      </span><span class="s">&quot;am&quot;</span><span class="p">,</span><span class="w">       </span><span class="c1"># followed by &#39;am&#39;</span>
-<span class="w">    </span><span class="s">&quot;|&quot;</span><span class="p">,</span><span class="w">            </span><span class="c1"># ... or ...</span>
-<span class="w">      </span><span class="s">&quot;egg&quot;</span><span class="w">       </span><span class="c1"># just match &#39;egg&#39;</span>
+<span class="w">      </span><span class="s">"(sp|h)"</span><span class="p">,</span><span class="w">   </span><span class="c1"># match either 'sp' or 'h'</span>
+<span class="w">      </span><span class="s">"am"</span><span class="p">,</span><span class="w">       </span><span class="c1"># followed by 'am'</span>
+<span class="w">    </span><span class="s">"|"</span><span class="p">,</span><span class="w">            </span><span class="c1"># ... or ...</span>
+<span class="w">      </span><span class="s">"egg"</span><span class="w">       </span><span class="c1"># just match 'egg'</span>
 <span class="p">))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;spam&quot; &quot;egg&quot;  &quot;ham&quot;  &quot;spam&quot;</span>
+<span class="c1">## [1] "spam" "egg"  "ham"  "spam"</span>
 </pre></div>
 </div>
 <p>What is more, e.g., “<code class="docutils literal notranslate"><span class="pre">(?i)</span></code>” enables the <code class="docutils literal notranslate"><span class="pre">case_insensitive</span></code> mode.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">&quot;Spam spam SPAMITY spAm&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(?i)spam&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_regex</span><span class="p">(</span><span class="s">"Spam spam SPAMITY spAm"</span><span class="p">,</span><span class="w"> </span><span class="s">"(?i)spam"</span><span class="p">)</span>
 <span class="c1">## [1] 4</span>
 </pre></div>
 </div>
@@ -785,43 +785,43 @@ nor <code class="docutils literal notranslate"><span class="pre">&quot;bababa&qu
 subexpression as many times as possible. The “<code class="docutils literal notranslate"><span class="pre">?</span></code>” suffix (hence,
 quantifiers such as “<code class="docutils literal notranslate"><span class="pre">??</span></code>”, “<code class="docutils literal notranslate"><span class="pre">*?</span></code>”, “<code class="docutils literal notranslate"><span class="pre">+?</span></code>”, and so forth) tries with as
 few occurrences as possible (to obtain a match still).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;sp(AM)(maps)(SP)am&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"sp(AM)(maps)(SP)am"</span>
 <span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;\\(.+\\)&quot;</span><span class="p">,</span><span class="w">    </span><span class="c1"># [[1]] greedy</span>
-<span class="w">    </span><span class="s">&quot;\\(.+?\\)&quot;</span><span class="p">,</span><span class="w">   </span><span class="c1"># [[2]] lazy</span>
-<span class="w">    </span><span class="s">&quot;\\([^)]+\\)&quot;</span><span class="w">  </span><span class="c1"># [[3]] greedy (but clever)</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">"\\(.+\\)"</span><span class="p">,</span><span class="w">    </span><span class="c1"># [[1]] greedy</span>
+<span class="w">    </span><span class="s">"\\(.+?\\)"</span><span class="p">,</span><span class="w">   </span><span class="c1"># [[2]] lazy</span>
+<span class="w">    </span><span class="s">"\\([^)]+\\)"</span><span class="w">  </span><span class="c1"># [[3]] greedy (but clever)</span>
 <span class="p">))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;(AM)(maps)(SP)&quot;</span>
+<span class="c1">## [1] "(AM)(maps)(SP)"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;(AM)&quot;   &quot;(maps)&quot; &quot;(SP)&quot;  </span>
+<span class="c1">## [1] "(AM)"   "(maps)" "(SP)"  </span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;(AM)&quot;   &quot;(maps)&quot; &quot;(SP)&quot;</span>
+<span class="c1">## [1] "(AM)"   "(maps)" "(SP)"</span>
 </pre></div>
 </div>
 <p>The first regex is greedy: it matches an opening bracket, then as many
 characters as possible (including “<code class="docutils literal notranslate"><span class="pre">)</span></code>”) that are followed by a closing
 bracket. The two other patterns terminate as soon as the first closing
 bracket is found.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_first_regex</span><span class="p">(</span><span class="s">&quot;spamamamnomnomnomammmmmmmmm&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;sp(am|nom)+&quot;</span><span class="p">,</span><span class="w">             </span><span class="s">&quot;sp(am|nom)+?&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s">&quot;sp(am|nom)+?m*&quot;</span><span class="p">,</span><span class="w">          </span><span class="s">&quot;sp(am|nom)+?m+&quot;</span><span class="p">))</span>
-<span class="c1">## [1] &quot;spamamamnomnomnomam&quot;         &quot;spam&quot;                       </span>
-<span class="c1">## [3] &quot;spam&quot;                        &quot;spamamamnomnomnomammmmmmmmm&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_first_regex</span><span class="p">(</span><span class="s">"spamamamnomnomnomammmmmmmmm"</span><span class="p">,</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">"sp(am|nom)+"</span><span class="p">,</span><span class="w">             </span><span class="s">"sp(am|nom)+?"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"sp(am|nom)+?m*"</span><span class="p">,</span><span class="w">          </span><span class="s">"sp(am|nom)+?m+"</span><span class="p">))</span>
+<span class="c1">## [1] "spamamamnomnomnomam"         "spam"                       </span>
+<span class="c1">## [3] "spam"                        "spamamamnomnomnomammmmmmmmm"</span>
 </pre></div>
 </div>
 <p>Let’s stress that the quantifier is applied to the subexpression that
 stands directly before it. Grouping parentheses can be used in case they
 are needed.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&quot;12, 34.5, 678.901234, 37...629, ...&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;\\d+\\.\\d+&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\d+(\\.\\d+)?&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">"12, 34.5, 678.901234, 37...629, ..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">"\\d+\\.\\d+"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\d+(\\.\\d+)?"</span><span class="p">))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;34.5&quot;       &quot;678.901234&quot;</span>
+<span class="c1">## [1] "34.5"       "678.901234"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;12&quot;         &quot;34.5&quot;       &quot;678.901234&quot; &quot;37&quot;         &quot;629&quot;</span>
+<span class="c1">## [1] "12"         "34.5"       "678.901234" "37"         "629"</span>
 </pre></div>
 </div>
 <p>Here, the first regex matches digits, a dot, and another series of
@@ -835,8 +835,8 @@ to exponential matching times (e.g., “<code class="docutils literal notranslat
 <code class="docutils literal notranslate"><span class="pre">&quot;aaaa...aaaaac&quot;</span></code>). If such patterns are expected, setting the
 <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> or <code class="docutils literal notranslate"><span class="pre">stack_limit</span></code> option is recommended.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">system.time</span><span class="p">(</span><span class="nf">tryCatch</span><span class="p">({</span>
-<span class="w">  </span><span class="nf">stri_detect_regex</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="o">%s*%</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="o">%s+%</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(a+)+b&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">time_limit</span><span class="o">=</span><span class="m">1e5</span><span class="p">)</span>
-<span class="p">},</span><span class="w"> </span><span class="n">error</span><span class="o">=</span><span class="kr">function</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;stopped.&quot;</span><span class="p">)))</span>
+<span class="w">  </span><span class="nf">stri_detect_regex</span><span class="p">(</span><span class="s">"a"</span><span class="w"> </span><span class="o">%s*%</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="o">%s+%</span><span class="w"> </span><span class="s">"c"</span><span class="p">,</span><span class="w"> </span><span class="s">"(a+)+b"</span><span class="p">,</span><span class="w"> </span><span class="n">time_limit</span><span class="o">=</span><span class="m">1e5</span><span class="p">)</span>
+<span class="p">},</span><span class="w"> </span><span class="n">error</span><span class="o">=</span><span class="kr">function</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="nf">cat</span><span class="p">(</span><span class="s">"stopped."</span><span class="p">)))</span>
 <span class="c1">## stopped.</span>
 <span class="c1">##    user  system elapsed </span>
 <span class="c1">##  11.135   0.000  11.135</span>
@@ -864,13 +864,13 @@ referred to in other parts of the same regex.</p>
 <h3>Extracting Capture Group Matches<a class="headerlink" href="#extracting-capture-group-matches" title="Link to this heading">¶</a></h3>
 <p>The above is evident when we use the versions of <code class="docutils literal notranslate"><span class="pre">stri_extract()</span></code> that
 are sensitive to the presence of capture groups:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;name=&#39;Sir Launcelot&#39;, quest=&#39;Seek the Grail&#39;, favecolour=&#39;blue&#39;&quot;</span>
-<span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(\\w+)=&#39;(.+?)&#39;&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"name='Sir Launcelot', quest='Seek the Grail', favecolour='blue'"</span>
+<span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"(\\w+)='(.+?)'"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
 <span class="c1">##      [,1]                     [,2]         [,3]            </span>
-<span class="c1">## [1,] &quot;name=&#39;Sir Launcelot&#39;&quot;   &quot;name&quot;       &quot;Sir Launcelot&quot; </span>
-<span class="c1">## [2,] &quot;quest=&#39;Seek the Grail&#39;&quot; &quot;quest&quot;      &quot;Seek the Grail&quot;</span>
-<span class="c1">## [3,] &quot;favecolour=&#39;blue&#39;&quot;      &quot;favecolour&quot; &quot;blue&quot;</span>
+<span class="c1">## [1,] "name='Sir Launcelot'"   "name"       "Sir Launcelot" </span>
+<span class="c1">## [2,] "quest='Seek the Grail'" "quest"      "Seek the Grail"</span>
+<span class="c1">## [3,] "favecolour='blue'"      "favecolour" "blue"</span>
 </pre></div>
 </div>
 <p>The findings are presented in a matrix form. The first column gives the
@@ -879,13 +879,13 @@ capture group, and so forth.</p>
 <p>If we just need the grouping part of “<code class="docutils literal notranslate"><span class="pre">(...)</span></code>”, i.e., without the
 capturing feature, “<code class="docutils literal notranslate"><span class="pre">(?:...)</span></code>” can be applied. Also, named capture
 groups defined like “<code class="docutils literal notranslate"><span class="pre">(?&lt;name&gt;...)</span></code>” are fully supported since version
-1.7.1 of our package (for historical notes see <span id="id9">[<a class="reference internal" href="../z_bibliography.html#id31" title="Hocking, T.D. (2019).  Comparing namedCapture with other R packages for regular expressions. The R Journal, 11/2:328–346.">4</a>]</span>).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(?:\\w+)=&#39;(?&lt;value&gt;.+?)&#39;&quot;</span><span class="p">)</span>
+1.7.1 of our package (for historical notes see <span class="bibtex-citation" id="id9">[<a class="reference internal" href="../z_bibliography.html#id31" title="Hocking, T.D. (2019).  Comparing namedCapture with other R packages for regular expressions. The R Journal, 11/2:328–346.">4</a>]</span>).</p>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_match_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"(?:\\w+)='(?&lt;value&gt;.+?)'"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
 <span class="c1">##                               value           </span>
-<span class="c1">## [1,] &quot;name=&#39;Sir Launcelot&#39;&quot;   &quot;Sir Launcelot&quot; </span>
-<span class="c1">## [2,] &quot;quest=&#39;Seek the Grail&#39;&quot; &quot;Seek the Grail&quot;</span>
-<span class="c1">## [3,] &quot;favecolour=&#39;blue&#39;&quot;      &quot;blue&quot;</span>
+<span class="c1">## [1,] "name='Sir Launcelot'"   "Sir Launcelot" </span>
+<span class="c1">## [2,] "quest='Seek the Grail'" "Seek the Grail"</span>
+<span class="c1">## [3,] "favecolour='blue'"      "blue"</span>
 </pre></div>
 </div>
 </section>
@@ -893,21 +893,21 @@ groups defined like “<code class="docutils literal notranslate"><span class="p
 <h3>Locating Capture Group Matches<a class="headerlink" href="#locating-capture-group-matches" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">capture_groups</span></code> attribute in <code class="docutils literal notranslate"><span class="pre">stri_locate__regex</span></code> enables us to
 pinpoint the matches to the parenthesised subexpressions as well:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_locate_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(?&lt;key&gt;\\w+)=&#39;(?&lt;value&gt;.+?)&#39;&quot;</span><span class="p">,</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_locate_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"(?&lt;key&gt;\\w+)='(?&lt;value&gt;.+?)'"</span><span class="p">,</span>
 <span class="w">  </span><span class="n">capture_groups</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">get_length</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
 <span class="c1">##      start length</span>
 <span class="c1">## [1,]     1     20</span>
 <span class="c1">## [2,]    23     22</span>
 <span class="c1">## [3,]    47     17</span>
-<span class="c1">## attr(,&quot;capture_groups&quot;)</span>
-<span class="c1">## attr(,&quot;capture_groups&quot;)$key</span>
+<span class="c1">## attr(,"capture_groups")</span>
+<span class="c1">## attr(,"capture_groups")$key</span>
 <span class="c1">##      start length</span>
 <span class="c1">## [1,]     1      4</span>
 <span class="c1">## [2,]    23      5</span>
 <span class="c1">## [3,]    47     10</span>
 <span class="c1">## </span>
-<span class="c1">## attr(,&quot;capture_groups&quot;)$value</span>
+<span class="c1">## attr(,"capture_groups")$value</span>
 <span class="c1">##      start length</span>
 <span class="c1">## [1,]     7     13</span>
 <span class="c1">## [2,]    30     14</span>
@@ -926,14 +926,14 @@ strings when using <code class="docutils literal notranslate"><span class="pre">
 denoted with “<code class="docutils literal notranslate"><span class="pre">$0</span></code>”, then “<code class="docutils literal notranslate"><span class="pre">$1</span></code>” stores whatever was caught by the first
 capture group, “<code class="docutils literal notranslate"><span class="pre">$2</span></code>” is the match to the second capture group, etc.
 Moreover, “<code class="docutils literal notranslate"><span class="pre">\$</span></code>” gives the dollar-sign.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_replace_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(\\w+)=&#39;(.+?)&#39;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;$2 is a $1&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;Sir Launcelot is a name, Seek the Grail is a quest, blue is a favecolour&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_replace_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"(\\w+)='(.+?)'"</span><span class="p">,</span><span class="w"> </span><span class="s">"$2 is a $1"</span><span class="p">)</span>
+<span class="c1">## [1] "Sir Launcelot is a name, Seek the Grail is a quest, blue is a favecolour"</span>
 </pre></div>
 </div>
 <p>Named capture groups can be referred to too:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_replace_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;(?&lt;key&gt;\\w+)=&#39;(?&lt;value&gt;.+?)&#39;&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s">&quot;${value} is a ${key}&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;Sir Launcelot is a name, Seek the Grail is a quest, blue is a favecolour&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_replace_all_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"(?&lt;key&gt;\\w+)='(?&lt;value&gt;.+?)'"</span><span class="p">,</span>
+<span class="w">  </span><span class="s">"${value} is a ${key}"</span><span class="p">)</span>
+<span class="c1">## [1] "Sir Launcelot is a name, Seek the Grail is a quest, blue is a favecolour"</span>
 </pre></div>
 </div>
 </section>
@@ -944,13 +944,13 @@ For example, “<code class="docutils literal notranslate"><span class="pre">\1<
 capture group.</p>
 <p>Even though, in general, parsing HTML code with regexes is not
 recommended, let us consider the following examples:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&quot;&lt;strong&gt;&lt;em&gt;spam&lt;/em&gt;&lt;/strong&gt;&lt;code&gt;eggs&lt;/code&gt;&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;&lt;[a-z]+&gt;.*?&lt;/[a-z]+&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&lt;([a-z]+)&gt;.*?&lt;/\\1&gt;&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">"&lt;strong&gt;&lt;em&gt;spam&lt;/em&gt;&lt;/strong&gt;&lt;code&gt;eggs&lt;/code&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">"&lt;[a-z]+&gt;.*?&lt;/[a-z]+&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s">"&lt;([a-z]+)&gt;.*?&lt;/\\1&gt;"</span><span class="p">))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;&lt;strong&gt;&lt;em&gt;spam&lt;/em&gt;&quot; &quot;&lt;code&gt;eggs&lt;/code&gt;&quot;    </span>
+<span class="c1">## [1] "&lt;strong&gt;&lt;em&gt;spam&lt;/em&gt;" "&lt;code&gt;eggs&lt;/code&gt;"    </span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;&lt;strong&gt;&lt;em&gt;spam&lt;/em&gt;&lt;/strong&gt;&quot; &quot;&lt;code&gt;eggs&lt;/code&gt;&quot;</span>
+<span class="c1">## [1] "&lt;strong&gt;&lt;em&gt;spam&lt;/em&gt;&lt;/strong&gt;" "&lt;code&gt;eggs&lt;/code&gt;"</span>
 </pre></div>
 </div>
 <p>The second regex guarantees that the match will include all characters
@@ -968,8 +968,8 @@ position within a string.</p>
 <h3>Matching at the Beginning or End of a String<a class="headerlink" href="#matching-at-the-beginning-or-end-of-a-string" title="Link to this heading">¶</a></h3>
 <p>“<code class="docutils literal notranslate"><span class="pre">^</span></code>” and “<code class="docutils literal notranslate"><span class="pre">$</span></code>” match, respectively, the start and the end of the string (or
 each line within a string, if the <code class="docutils literal notranslate"><span class="pre">multi_line</span></code> option is set to <code class="docutils literal notranslate"><span class="pre">TRUE</span></code>).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam egg&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;egg spam bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sausage&quot;</span><span class="p">)</span>
-<span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;^spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam$&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam$|^spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;^spam$&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam egg"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"egg spam bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sausage"</span><span class="p">)</span>
+<span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"^spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam$"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam$|^spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"^spam$"</span><span class="p">)</span>
 <span class="nf">structure</span><span class="p">(</span><span class="nf">outer</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">stri_detect_regex</span><span class="p">),</span><span class="w"> </span><span class="n">dimnames</span><span class="o">=</span><span class="nf">list</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">))</span>
 <span class="c1">##                 spam ^spam spam$ spam$|^spam ^spam$</span>
 <span class="c1">## spam egg        TRUE  TRUE FALSE        TRUE  FALSE</span>
@@ -991,9 +991,9 @@ is a transition between a word, “<code class="docutils literal notranslate"><s
 “<code class="docutils literal notranslate"><span class="pre">\W</span></code>”, or vice versa).</p>
 <p>In the following example, we match all stand-alone numbers
 (this regular expression is provided for didactic purposes only):</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&quot;12, 34.5, J23, 37.629cm&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\b\\d+(\\.\\d+)?+\\b&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">"12, 34.5, J23, 37.629cm"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\b\\d+(\\.\\d+)?+\\b"</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;12&quot;   &quot;34.5&quot;</span>
+<span class="c1">## [1] "12"   "34.5"</span>
 </pre></div>
 </div>
 <p>Note the possessive quantifier, “<code class="docutils literal notranslate"><span class="pre">?+</span></code>”: try matching a dot and a
@@ -1007,13 +1007,13 @@ ends with a match to some subexpression: “<code class="docutils literal notran
 so-called look-behind, whereas “<code class="docutils literal notranslate"><span class="pre">...(?=...)</span></code>” denotes the look-ahead.
 Moreover, “<code class="docutils literal notranslate"><span class="pre">(?&lt;!...)...</span></code>” and “<code class="docutils literal notranslate"><span class="pre">...(?!...)</span></code>” are their negated
 (“negative look-behind/ahead”) versions.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&quot;I like spam, spam, eggs, and spam.&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;\\w+(?=[,.])&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\\w++(?![,.])&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">"I like spam, spam, eggs, and spam."</span><span class="p">,</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="s">"\\w+(?=[,.])"</span><span class="p">,</span><span class="w"> </span><span class="s">"\\w++(?![,.])"</span><span class="p">))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;spam&quot; &quot;spam&quot; &quot;eggs&quot; &quot;spam&quot;</span>
+<span class="c1">## [1] "spam" "spam" "eggs" "spam"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;I&quot;    &quot;like&quot; &quot;and&quot;</span>
+<span class="c1">## [1] "I"    "like" "and"</span>
 </pre></div>
 </div>
 <p>The first regex captures words that end with “<code class="docutils literal notranslate"><span class="pre">,</span></code>” or “<code class="docutils literal notranslate"><span class="pre">.</span></code>”. The second
@@ -1066,7 +1066,7 @@ discussion and a workaround.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -1131,11 +1131,11 @@ discussion and a workaround.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_extract.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_extract: Extract Pattern Occurrences - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -405,7 +405,7 @@
 <span class="w">  </span><span class="n">fixed</span><span class="p">,</span>
 <span class="w">  </span><span class="n">coll</span><span class="p">,</span>
 <span class="w">  </span><span class="n">charclass</span><span class="p">,</span>
-<span class="w">  </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;first&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;all&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;last&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"first"</span><span class="p">,</span><span class="w"> </span><span class="s">"all"</span><span class="p">,</span><span class="w"> </span><span class="s">"last"</span><span class="p">)</span>
 <span class="p">)</span>
 
 <span class="nf">stri_extract_all_charclass</span><span class="p">(</span>
@@ -524,149 +524,149 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}?&#39;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="n">regex</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}?'</span><span class="p">))</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot;</span>
+<span class="c1">## [1] "a" "a" "a" "a"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;aaaa&quot;</span>
+<span class="c1">## [1] "aaaa"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;aaa&quot;</span>
+<span class="c1">## [1] "aaa"</span>
 <span class="c1">## </span>
 <span class="c1">## [[4]]</span>
-<span class="c1">## [1] &quot;aa&quot; &quot;aa&quot;</span>
-<span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="s">&#39;Bartolini&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">coll</span><span class="o">=</span><span class="s">&#39;i&#39;</span><span class="p">)</span>
+<span class="c1">## [1] "aa" "aa"</span>
+<span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="s">'Bartolini'</span><span class="p">,</span><span class="w"> </span><span class="n">coll</span><span class="o">=</span><span class="s">'i'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;i&quot; &quot;i&quot;</span>
-<span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="s">&#39;stringi is so good!&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">charclass</span><span class="o">=</span><span class="s">&#39;\\p{Zs}&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># all white-spaces</span>
+<span class="c1">## [1] "i" "i"</span>
+<span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="s">'stringi is so good!'</span><span class="p">,</span><span class="w"> </span><span class="n">charclass</span><span class="o">=</span><span class="s">'\\p{Zs}'</span><span class="p">)</span><span class="w"> </span><span class="c1"># all white-spaces</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot; &quot; &quot; &quot; &quot; &quot;</span>
-<span></span><span class="nf">stri_extract_all_charclass</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;AbcdeFgHijK&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;abc&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;ABC&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">)</span>
+<span class="c1">## [1] " " " " " "</span>
+<span></span><span class="nf">stri_extract_all_charclass</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'AbcdeFgHijK'</span><span class="p">,</span><span class="w"> </span><span class="s">'abc'</span><span class="p">,</span><span class="w"> </span><span class="s">'ABC'</span><span class="p">),</span><span class="w"> </span><span class="s">'\\p{Ll}'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;bcde&quot; &quot;g&quot;    &quot;ij&quot;  </span>
+<span class="c1">## [1] "bcde" "g"    "ij"  </span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;abc&quot;</span>
+<span class="c1">## [1] "abc"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
 <span class="c1">## [1] NA</span>
-<span></span><span class="nf">stri_extract_all_charclass</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;AbcdeFgHijK&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;abc&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;ABC&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">merge</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span>
+<span></span><span class="nf">stri_extract_all_charclass</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'AbcdeFgHijK'</span><span class="p">,</span><span class="w"> </span><span class="s">'abc'</span><span class="p">,</span><span class="w"> </span><span class="s">'ABC'</span><span class="p">),</span><span class="w"> </span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="n">merge</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;b&quot; &quot;c&quot; &quot;d&quot; &quot;e&quot; &quot;g&quot; &quot;i&quot; &quot;j&quot;</span>
+<span class="c1">## [1] "b" "c" "d" "e" "g" "i" "j"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot;</span>
+<span class="c1">## [1] "a" "b" "c"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
 <span class="c1">## [1] NA</span>
-<span></span><span class="nf">stri_extract_first_charclass</span><span class="p">(</span><span class="s">&#39;AaBbCc&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;a&quot;</span>
-<span></span><span class="nf">stri_extract_last_charclass</span><span class="p">(</span><span class="s">&#39;AaBbCc&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;c&quot;</span>
+<span></span><span class="nf">stri_extract_first_charclass</span><span class="p">(</span><span class="s">'AaBbCc'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "a"</span>
+<span></span><span class="nf">stri_extract_last_charclass</span><span class="p">(</span><span class="s">'AaBbCc'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "c"</span>
 <span></span><span class="c1">## Not run: </span>
 <span class="c1"># emoji support available since ICU 57</span>
-<span class="nf">stri_extract_all_charclass</span><span class="p">(</span><span class="nf">stri_enc_fromutf32</span><span class="p">(</span><span class="m">32</span><span class="o">:</span><span class="m">55200</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;\\p{EMOJI}&#39;</span><span class="p">)</span>
+<span class="nf">stri_extract_all_charclass</span><span class="p">(</span><span class="nf">stri_enc_fromutf32</span><span class="p">(</span><span class="m">32</span><span class="o">:</span><span class="m">55200</span><span class="p">),</span><span class="w"> </span><span class="s">'\\p{EMOJI}'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;#&quot;                        &quot;*&quot;                       </span>
-<span class="c1">##  [3] &quot;0123456789&quot;               &quot;©&quot;                       </span>
-<span class="c1">##  [5] &quot;®&quot;                        &quot;‼&quot;                       </span>
-<span class="c1">##  [7] &quot;⁉&quot;                        &quot;™&quot;                       </span>
-<span class="c1">##  [9] &quot;ℹ&quot;                        &quot;↔↕↖↗↘↙&quot;                  </span>
-<span class="c1">## [11] &quot;↩↪&quot;                       &quot;⌚⌛&quot;                    </span>
-<span class="c1">## [13] &quot;⌨&quot;                        &quot;⏏&quot;                       </span>
-<span class="c1">## [15] &quot;⏩⏪⏫⏬⏭⏮⏯⏰⏱⏲⏳&quot;        &quot;⏸⏹⏺&quot;                     </span>
-<span class="c1">## [17] &quot;Ⓜ&quot;                        &quot;▪▫&quot;                      </span>
-<span class="c1">## [19] &quot;▶&quot;                        &quot;◀&quot;                       </span>
-<span class="c1">## [21] &quot;◻◼◽◾&quot;                   &quot;☀☁☂☃☄&quot;                   </span>
-<span class="c1">## [23] &quot;☎&quot;                        &quot;☑&quot;                       </span>
-<span class="c1">## [25] &quot;☔☕&quot;                     &quot;☘&quot;                       </span>
-<span class="c1">## [27] &quot;☝&quot;                        &quot;☠&quot;                       </span>
-<span class="c1">## [29] &quot;☢☣&quot;                       &quot;☦&quot;                       </span>
-<span class="c1">## [31] &quot;☪&quot;                        &quot;☮☯&quot;                      </span>
-<span class="c1">## [33] &quot;☸☹☺&quot;                      &quot;♀&quot;                       </span>
-<span class="c1">## [35] &quot;♂&quot;                        &quot;♈♉♊♋♌♍♎♏♐♑♒♓&quot;</span>
-<span class="c1">## [37] &quot;♟♠&quot;                       &quot;♣&quot;                       </span>
-<span class="c1">## [39] &quot;♥♦&quot;                       &quot;♨&quot;                       </span>
-<span class="c1">## [41] &quot;♻&quot;                        &quot;♾♿&quot;                     </span>
-<span class="c1">## [43] &quot;⚒⚓⚔⚕⚖⚗&quot;                  &quot;⚙&quot;                       </span>
-<span class="c1">## [45] &quot;⚛⚜&quot;                       &quot;⚠⚡&quot;                     </span>
-<span class="c1">## [47] &quot;⚧&quot;                        &quot;⚪⚫&quot;                    </span>
-<span class="c1">## [49] &quot;⚰⚱&quot;                       &quot;⚽⚾&quot;                    </span>
-<span class="c1">## [51] &quot;⛄⛅&quot;                     &quot;⛈&quot;                       </span>
-<span class="c1">## [53] &quot;⛎⛏&quot;                      &quot;⛑&quot;                       </span>
-<span class="c1">## [55] &quot;⛓⛔&quot;                      &quot;⛩⛪&quot;                     </span>
-<span class="c1">## [57] &quot;⛰⛱⛲⛳⛴⛵&quot;                &quot;⛷⛸⛹⛺&quot;                   </span>
-<span class="c1">## [59] &quot;⛽&quot;                       &quot;✂&quot;                       </span>
-<span class="c1">## [61] &quot;✅&quot;                       &quot;✈✉✊✋✌✍&quot;                </span>
-<span class="c1">## [63] &quot;✏&quot;                        &quot;✒&quot;                       </span>
-<span class="c1">## [65] &quot;✔&quot;                        &quot;✖&quot;                       </span>
-<span class="c1">## [67] &quot;✝&quot;                        &quot;✡&quot;                       </span>
-<span class="c1">## [69] &quot;✨&quot;                       &quot;✳✴&quot;                      </span>
-<span class="c1">## [71] &quot;❄&quot;                        &quot;❇&quot;                       </span>
-<span class="c1">## [73] &quot;❌&quot;                       &quot;❎&quot;                      </span>
-<span class="c1">## [75] &quot;❓❔❕&quot;                   &quot;❗&quot;                      </span>
-<span class="c1">## [77] &quot;❣❤&quot;                       &quot;➕➖➗&quot;                  </span>
-<span class="c1">## [79] &quot;➡&quot;                        &quot;➰&quot;                      </span>
-<span class="c1">## [81] &quot;➿&quot;                       &quot;⤴⤵&quot;                      </span>
-<span class="c1">## [83] &quot;⬅⬆⬇&quot;                      &quot;⬛⬜&quot;                    </span>
-<span class="c1">## [85] &quot;⭐&quot;                       &quot;⭕&quot;                      </span>
-<span class="c1">## [87] &quot;〰&quot;                       &quot;〽&quot;                      </span>
-<span class="c1">## [89] &quot;㊗&quot;                       &quot;㊙&quot;</span>
+<span class="c1">##  [1] "#"                        "*"                       </span>
+<span class="c1">##  [3] "0123456789"               "©"                       </span>
+<span class="c1">##  [5] "®"                        "‼"                       </span>
+<span class="c1">##  [7] "⁉"                        "™"                       </span>
+<span class="c1">##  [9] "ℹ"                        "↔↕↖↗↘↙"                  </span>
+<span class="c1">## [11] "↩↪"                       "⌚⌛"                    </span>
+<span class="c1">## [13] "⌨"                        "⏏"                       </span>
+<span class="c1">## [15] "⏩⏪⏫⏬⏭⏮⏯⏰⏱⏲⏳"        "⏸⏹⏺"                     </span>
+<span class="c1">## [17] "Ⓜ"                        "▪▫"                      </span>
+<span class="c1">## [19] "▶"                        "◀"                       </span>
+<span class="c1">## [21] "◻◼◽◾"                   "☀☁☂☃☄"                   </span>
+<span class="c1">## [23] "☎"                        "☑"                       </span>
+<span class="c1">## [25] "☔☕"                     "☘"                       </span>
+<span class="c1">## [27] "☝"                        "☠"                       </span>
+<span class="c1">## [29] "☢☣"                       "☦"                       </span>
+<span class="c1">## [31] "☪"                        "☮☯"                      </span>
+<span class="c1">## [33] "☸☹☺"                      "♀"                       </span>
+<span class="c1">## [35] "♂"                        "♈♉♊♋♌♍♎♏♐♑♒♓"</span>
+<span class="c1">## [37] "♟♠"                       "♣"                       </span>
+<span class="c1">## [39] "♥♦"                       "♨"                       </span>
+<span class="c1">## [41] "♻"                        "♾♿"                     </span>
+<span class="c1">## [43] "⚒⚓⚔⚕⚖⚗"                  "⚙"                       </span>
+<span class="c1">## [45] "⚛⚜"                       "⚠⚡"                     </span>
+<span class="c1">## [47] "⚧"                        "⚪⚫"                    </span>
+<span class="c1">## [49] "⚰⚱"                       "⚽⚾"                    </span>
+<span class="c1">## [51] "⛄⛅"                     "⛈"                       </span>
+<span class="c1">## [53] "⛎⛏"                      "⛑"                       </span>
+<span class="c1">## [55] "⛓⛔"                      "⛩⛪"                     </span>
+<span class="c1">## [57] "⛰⛱⛲⛳⛴⛵"                "⛷⛸⛹⛺"                   </span>
+<span class="c1">## [59] "⛽"                       "✂"                       </span>
+<span class="c1">## [61] "✅"                       "✈✉✊✋✌✍"                </span>
+<span class="c1">## [63] "✏"                        "✒"                       </span>
+<span class="c1">## [65] "✔"                        "✖"                       </span>
+<span class="c1">## [67] "✝"                        "✡"                       </span>
+<span class="c1">## [69] "✨"                       "✳✴"                      </span>
+<span class="c1">## [71] "❄"                        "❇"                       </span>
+<span class="c1">## [73] "❌"                       "❎"                      </span>
+<span class="c1">## [75] "❓❔❕"                   "❗"                      </span>
+<span class="c1">## [77] "❣❤"                       "➕➖➗"                  </span>
+<span class="c1">## [79] "➡"                        "➰"                      </span>
+<span class="c1">## [81] "➿"                       "⤴⤵"                      </span>
+<span class="c1">## [83] "⬅⬆⬇"                      "⬛⬜"                    </span>
+<span class="c1">## [85] "⭐"                       "⭕"                      </span>
+<span class="c1">## [87] "〰"                       "〽"                      </span>
+<span class="c1">## [89] "㊗"                       "㊙"</span>
 <span></span><span class="c1">## End(Not run)</span>
 
-<span class="nf">stri_extract_all_coll</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;AaaaaaaA&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;AAAA&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;a&#39;</span><span class="p">)</span>
+<span class="nf">stri_extract_all_coll</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'AaaaaaaA'</span><span class="p">,</span><span class="w"> </span><span class="s">'AAAA'</span><span class="p">),</span><span class="w"> </span><span class="s">'a'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot;</span>
+<span class="c1">## [1] "a" "a" "a" "a" "a" "a"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
 <span class="c1">## [1] NA</span>
-<span></span><span class="nf">stri_extract_first_coll</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;Yy\u00FD&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;AAA&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;y&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&#39;sk_SK&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;Y&quot; NA</span>
-<span></span><span class="nf">stri_extract_last_coll</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;Yy\u00FD&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;AAA&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;y&#39;</span><span class="p">,</span><span class="w">  </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&#39;sk_SK&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;ý&quot; NA</span>
-<span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}?&#39;</span><span class="p">))</span>
+<span></span><span class="nf">stri_extract_first_coll</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'Yy\u00FD'</span><span class="p">,</span><span class="w"> </span><span class="s">'AAA'</span><span class="p">),</span><span class="w"> </span><span class="s">'y'</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">'sk_SK'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "Y" NA</span>
+<span></span><span class="nf">stri_extract_last_coll</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'Yy\u00FD'</span><span class="p">,</span><span class="w"> </span><span class="s">'AAA'</span><span class="p">),</span><span class="w"> </span><span class="s">'y'</span><span class="p">,</span><span class="w">  </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">'sk_SK'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "ý" NA</span>
+<span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}?'</span><span class="p">))</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot;</span>
+<span class="c1">## [1] "a" "a" "a" "a"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;aaaa&quot;</span>
+<span class="c1">## [1] "aaaa"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;aaa&quot;</span>
+<span class="c1">## [1] "aaa"</span>
 <span class="c1">## </span>
 <span class="c1">## [[4]]</span>
-<span class="c1">## [1] &quot;aa&quot; &quot;aa&quot;</span>
-<span></span><span class="nf">stri_extract_first_regex</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}?&#39;</span><span class="p">))</span>
-<span></span><span class="c1">## [1] &quot;a&quot;    &quot;aaaa&quot; &quot;aaa&quot;  &quot;aa&quot;</span>
-<span></span><span class="nf">stri_extract_last_regex</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}{2,3}?&#39;</span><span class="p">))</span>
-<span></span><span class="c1">## [1] &quot;a&quot;    &quot;aaaa&quot; &quot;aaa&quot;  &quot;aa&quot;</span>
-<span></span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">)))</span>
+<span class="c1">## [1] "aa" "aa"</span>
+<span></span><span class="nf">stri_extract_first_regex</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}?'</span><span class="p">))</span>
+<span></span><span class="c1">## [1] "a"    "aaaa" "aaa"  "aa"</span>
+<span></span><span class="nf">stri_extract_last_regex</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}{2,3}?'</span><span class="p">))</span>
+<span></span><span class="c1">## [1] "a"    "aaaa" "aaa"  "aa"</span>
+<span></span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">)))</span>
 <span></span><span class="c1">##      [,1] [,2]  </span>
-<span class="c1">## [1,] &quot;a&quot;  &quot;aaaa&quot;</span>
-<span class="c1">## [2,] &quot;a&quot;  NA    </span>
-<span class="c1">## [3,] &quot;a&quot;  NA    </span>
-<span class="c1">## [4,] &quot;a&quot;  NA</span>
-<span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">),</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1,] "a"  "aaaa"</span>
+<span class="c1">## [2,] "a"  NA    </span>
+<span class="c1">## [3,] "a"  NA    </span>
+<span class="c1">## [4,] "a"  NA</span>
+<span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">),</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1]   [,2] [,3] [,4]</span>
-<span class="c1">## [1,] &quot;a&quot;    &quot;a&quot;  &quot;a&quot;  &quot;a&quot; </span>
-<span class="c1">## [2,] &quot;aaaa&quot; &quot;&quot;   &quot;&quot;   &quot;&quot;</span>
-<span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">&#39;XaaaaX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\\p{Ll}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;\\p{Ll}+&#39;</span><span class="p">),</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">NA</span><span class="p">)</span>
+<span class="c1">## [1,] "a"    "a"  "a"  "a" </span>
+<span class="c1">## [2,] "aaaa" ""   ""   ""</span>
+<span></span><span class="nf">stri_extract_all_regex</span><span class="p">(</span><span class="s">'XaaaaX'</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'\\p{Ll}'</span><span class="p">,</span><span class="w"> </span><span class="s">'\\p{Ll}+'</span><span class="p">),</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">NA</span><span class="p">)</span>
 <span></span><span class="c1">##      [,1]   [,2] [,3] [,4]</span>
-<span class="c1">## [1,] &quot;a&quot;    &quot;a&quot;  &quot;a&quot;  &quot;a&quot; </span>
-<span class="c1">## [2,] &quot;aaaa&quot; NA   NA   NA</span>
-<span></span><span class="nf">stri_extract_all_fixed</span><span class="p">(</span><span class="s">&#39;abaBAba&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Aba&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1,] "a"    "a"  "a"  "a" </span>
+<span class="c1">## [2,] "aaaa" NA   NA   NA</span>
+<span></span><span class="nf">stri_extract_all_fixed</span><span class="p">(</span><span class="s">'abaBAba'</span><span class="p">,</span><span class="w"> </span><span class="s">'Aba'</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;aba&quot; &quot;Aba&quot;</span>
-<span></span><span class="nf">stri_extract_all_fixed</span><span class="p">(</span><span class="s">&#39;abaBAba&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Aba&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">overlap</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "aba" "Aba"</span>
+<span></span><span class="nf">stri_extract_all_fixed</span><span class="p">(</span><span class="s">'abaBAba'</span><span class="p">,</span><span class="w"> </span><span class="s">'Aba'</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">overlap</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;aba&quot; &quot;aBA&quot; &quot;Aba&quot;</span>
+<span class="c1">## [1] "aba" "aBA" "Aba"</span>
 <span></span><span class="c1"># Searching for the last occurrence:</span>
 <span class="c1"># Note the difference - regex searches left to right, with no overlaps.</span>
-<span class="nf">stri_extract_last_fixed</span><span class="p">(</span><span class="s">&quot;agAGA&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;aga&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;AGA&quot;</span>
-<span></span><span class="nf">stri_extract_last_regex</span><span class="p">(</span><span class="s">&quot;agAGA&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;aga&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;agA&quot;</span>
+<span class="nf">stri_extract_last_fixed</span><span class="p">(</span><span class="s">"agAGA"</span><span class="p">,</span><span class="w"> </span><span class="s">"aga"</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "AGA"</span>
+<span></span><span class="nf">stri_extract_last_regex</span><span class="p">(</span><span class="s">"agAGA"</span><span class="p">,</span><span class="w"> </span><span class="s">"aga"</span><span class="p">,</span><span class="w"> </span><span class="n">case_insensitive</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "agA"</span>
 </pre></div>
 </div>
 </section>
@@ -707,7 +707,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -748,9 +748,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

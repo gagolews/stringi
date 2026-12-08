@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_wrap.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_wrap: Word Wrap Text to Format Paragraphs - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -393,14 +393,14 @@
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_wrap</span><span class="p">(</span>
 <span class="w">  </span><span class="n">str</span><span class="p">,</span>
-<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="p">)),</span>
+<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">"width"</span><span class="p">)),</span>
 <span class="w">  </span><span class="n">cost_exponent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
 <span class="w">  </span><span class="n">simplify</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
 <span class="w">  </span><span class="n">normalize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
 <span class="w">  </span><span class="n">normalise</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">normalize</span><span class="p">,</span>
 <span class="w">  </span><span class="n">indent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
 <span class="w">  </span><span class="n">exdent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
-<span class="w">  </span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
 <span class="w">  </span><span class="n">initial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prefix</span><span class="p">,</span>
 <span class="w">  </span><span class="n">whitespace_only</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span>
 <span class="w">  </span><span class="n">use_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span>
@@ -490,10 +490,10 @@
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_paste</span><span class="p">(</span>
-<span class="w">   </span><span class="s">&#39;Lorem ipsum dolor sit amet, consectetur adipisicing elit. Proin &#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;nibh augue, suscipit a, scelerisque sed, lacinia in, mi. Cras vel &#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="s">&#39;lorem. Etiam pellentesque aliquet tellus.&#39;</span><span class="p">)</span>
-<span class="nf">cat</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">0.0</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&#39;\n&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># greedy</span>
+<span class="w">   </span><span class="s">'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Proin '</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'nibh augue, suscipit a, scelerisque sed, lacinia in, mi. Cras vel '</span><span class="p">,</span>
+<span class="w">   </span><span class="s">'lorem. Etiam pellentesque aliquet tellus.'</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">0.0</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">'\n'</span><span class="p">)</span><span class="w"> </span><span class="c1"># greedy</span>
 <span></span><span class="c1">## Lorem ipsum dolor</span>
 <span class="c1">## sit amet,</span>
 <span class="c1">## consectetur</span>
@@ -505,7 +505,7 @@
 <span class="c1">## vel lorem. Etiam</span>
 <span class="c1">## pellentesque aliquet</span>
 <span class="c1">## tellus.</span>
-<span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">2.0</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&#39;\n&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># dynamic</span>
+<span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="m">2.0</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">'\n'</span><span class="p">)</span><span class="w"> </span><span class="c1"># dynamic</span>
 <span></span><span class="c1">## Lorem ipsum</span>
 <span class="c1">## dolor sit amet,</span>
 <span class="c1">## consectetur</span>
@@ -517,7 +517,7 @@
 <span class="c1">## vel lorem. Etiam</span>
 <span class="c1">## pellentesque aliquet</span>
 <span class="c1">## tellus.</span>
-<span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="n">side</span><span class="o">=</span><span class="s">&#39;both&#39;</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&#39;\n&#39;</span><span class="p">)</span>
+<span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="n">side</span><span class="o">=</span><span class="s">'both'</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">'\n'</span><span class="p">)</span>
 <span></span><span class="c1">##   Lorem ipsum dolor sit amet, consectetur adipisicing elit. Proin nibh  </span>
 <span class="c1">##   augue, suscipit a, scelerisque sed, lacinia in, mi. Cras vel lorem.   </span>
 <span class="c1">##                    Etiam pellentesque aliquet tellus.</span>
@@ -561,7 +561,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -603,9 +603,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

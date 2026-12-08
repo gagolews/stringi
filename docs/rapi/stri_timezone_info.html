@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_timezone_info.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_timezone_info: Query a Given Time Zone - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -391,7 +391,7 @@
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_timezone_info</span><span class="p">(</span><span class="n">tz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">display_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;long&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_timezone_info</span><span class="p">(</span><span class="n">tz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">display_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"long"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -450,69 +450,69 @@
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_timezone_info</span><span class="p">()</span>
 <span></span><span class="c1">## $ID</span>
-<span class="c1">## [1] &quot;Europe/Warsaw&quot;</span>
+<span class="c1">## [1] "Europe/Warsaw"</span>
 <span class="c1">## </span>
 <span class="c1">## $Name</span>
-<span class="c1">## [1] &quot;Central European Standard Time&quot;</span>
+<span class="c1">## [1] "Central European Standard Time"</span>
 <span class="c1">## </span>
 <span class="c1">## $Name.Daylight</span>
-<span class="c1">## [1] &quot;Central European Summer Time&quot;</span>
+<span class="c1">## [1] "Central European Summer Time"</span>
 <span class="c1">## </span>
 <span class="c1">## $Name.Windows</span>
-<span class="c1">## [1] &quot;Central European Standard Time&quot;</span>
+<span class="c1">## [1] "Central European Standard Time"</span>
 <span class="c1">## </span>
 <span class="c1">## $RawOffset</span>
 <span class="c1">## [1] 1</span>
 <span class="c1">## </span>
 <span class="c1">## $UsesDaylightTime</span>
 <span class="c1">## [1] TRUE</span>
-<span></span><span class="nf">stri_timezone_info</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="s">&#39;sk_SK&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_timezone_info</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="s">'sk_SK'</span><span class="p">)</span>
 <span></span><span class="c1">## $ID</span>
-<span class="c1">## [1] &quot;Europe/Warsaw&quot;</span>
+<span class="c1">## [1] "Europe/Warsaw"</span>
 <span class="c1">## </span>
 <span class="c1">## $Name</span>
-<span class="c1">## [1] &quot;stredoeurópsky štandardný čas&quot;</span>
+<span class="c1">## [1] "stredoeurópsky štandardný čas"</span>
 <span class="c1">## </span>
 <span class="c1">## $Name.Daylight</span>
-<span class="c1">## [1] &quot;stredoeurópsky letný čas&quot;</span>
+<span class="c1">## [1] "stredoeurópsky letný čas"</span>
 <span class="c1">## </span>
 <span class="c1">## $Name.Windows</span>
-<span class="c1">## [1] &quot;Central European Standard Time&quot;</span>
+<span class="c1">## [1] "Central European Standard Time"</span>
 <span class="c1">## </span>
 <span class="c1">## $RawOffset</span>
 <span class="c1">## [1] 1</span>
 <span class="c1">## </span>
 <span class="c1">## $UsesDaylightTime</span>
 <span class="c1">## [1] TRUE</span>
-<span></span><span class="nf">sapply</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;short&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;long&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;generic_short&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;generic_long&#39;</span><span class="p">,</span>
-<span class="w">         </span><span class="s">&#39;gmt_short&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;gmt_long&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;common&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;generic_location&#39;</span><span class="p">),</span>
-<span class="w">  </span><span class="kr">function</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="nf">stri_timezone_info</span><span class="p">(</span><span class="s">&#39;Europe/London&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">display_type</span><span class="o">=</span><span class="n">e</span><span class="p">))</span>
+<span></span><span class="nf">sapply</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'short'</span><span class="p">,</span><span class="w"> </span><span class="s">'long'</span><span class="p">,</span><span class="w"> </span><span class="s">'generic_short'</span><span class="p">,</span><span class="w"> </span><span class="s">'generic_long'</span><span class="p">,</span>
+<span class="w">         </span><span class="s">'gmt_short'</span><span class="p">,</span><span class="w"> </span><span class="s">'gmt_long'</span><span class="p">,</span><span class="w"> </span><span class="s">'common'</span><span class="p">,</span><span class="w"> </span><span class="s">'generic_location'</span><span class="p">),</span>
+<span class="w">  </span><span class="kr">function</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="nf">stri_timezone_info</span><span class="p">(</span><span class="s">'Europe/London'</span><span class="p">,</span><span class="w"> </span><span class="n">display_type</span><span class="o">=</span><span class="n">e</span><span class="p">))</span>
 <span></span><span class="c1">##                  short               long                 </span>
-<span class="c1">## ID               &quot;Europe/London&quot;     &quot;Europe/London&quot;      </span>
-<span class="c1">## Name             &quot;GMT&quot;               &quot;Greenwich Mean Time&quot;</span>
-<span class="c1">## Name.Daylight    &quot;GMT+1&quot;             &quot;British Summer Time&quot;</span>
-<span class="c1">## Name.Windows     &quot;GMT Standard Time&quot; &quot;GMT Standard Time&quot;  </span>
+<span class="c1">## ID               "Europe/London"     "Europe/London"      </span>
+<span class="c1">## Name             "GMT"               "Greenwich Mean Time"</span>
+<span class="c1">## Name.Daylight    "GMT+1"             "British Summer Time"</span>
+<span class="c1">## Name.Windows     "GMT Standard Time" "GMT Standard Time"  </span>
 <span class="c1">## RawOffset        0                   0                    </span>
 <span class="c1">## UsesDaylightTime TRUE                TRUE                 </span>
 <span class="c1">##                  generic_short         generic_long         </span>
-<span class="c1">## ID               &quot;Europe/London&quot;       &quot;Europe/London&quot;      </span>
-<span class="c1">## Name             &quot;United Kingdom Time&quot; &quot;United Kingdom Time&quot;</span>
-<span class="c1">## Name.Daylight    &quot;United Kingdom Time&quot; &quot;United Kingdom Time&quot;</span>
-<span class="c1">## Name.Windows     &quot;GMT Standard Time&quot;   &quot;GMT Standard Time&quot;  </span>
+<span class="c1">## ID               "Europe/London"       "Europe/London"      </span>
+<span class="c1">## Name             "United Kingdom Time" "United Kingdom Time"</span>
+<span class="c1">## Name.Daylight    "United Kingdom Time" "United Kingdom Time"</span>
+<span class="c1">## Name.Windows     "GMT Standard Time"   "GMT Standard Time"  </span>
 <span class="c1">## RawOffset        0                     0                    </span>
 <span class="c1">## UsesDaylightTime TRUE                  TRUE                 </span>
 <span class="c1">##                  gmt_short           gmt_long            common             </span>
-<span class="c1">## ID               &quot;Europe/London&quot;     &quot;Europe/London&quot;     &quot;Europe/London&quot;    </span>
-<span class="c1">## Name             &quot;+0000&quot;             &quot;GMT&quot;               &quot;GMT&quot;              </span>
-<span class="c1">## Name.Daylight    &quot;+0100&quot;             &quot;GMT+01:00&quot;         &quot;GMT+1&quot;            </span>
-<span class="c1">## Name.Windows     &quot;GMT Standard Time&quot; &quot;GMT Standard Time&quot; &quot;GMT Standard Time&quot;</span>
+<span class="c1">## ID               "Europe/London"     "Europe/London"     "Europe/London"    </span>
+<span class="c1">## Name             "+0000"             "GMT"               "GMT"              </span>
+<span class="c1">## Name.Daylight    "+0100"             "GMT+01:00"         "GMT+1"            </span>
+<span class="c1">## Name.Windows     "GMT Standard Time" "GMT Standard Time" "GMT Standard Time"</span>
 <span class="c1">## RawOffset        0                   0                   0                  </span>
 <span class="c1">## UsesDaylightTime TRUE                TRUE                TRUE               </span>
 <span class="c1">##                  generic_location     </span>
-<span class="c1">## ID               &quot;Europe/London&quot;      </span>
-<span class="c1">## Name             &quot;United Kingdom Time&quot;</span>
-<span class="c1">## Name.Daylight    &quot;United Kingdom Time&quot;</span>
-<span class="c1">## Name.Windows     &quot;GMT Standard Time&quot;  </span>
+<span class="c1">## ID               "Europe/London"      </span>
+<span class="c1">## Name             "United Kingdom Time"</span>
+<span class="c1">## Name.Daylight    "United Kingdom Time"</span>
+<span class="c1">## Name.Windows     "GMT Standard Time"  </span>
 <span class="c1">## RawOffset        0                    </span>
 <span class="c1">## UsesDaylightTime TRUE</span>
 </pre></div>
@@ -555,7 +555,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -596,9 +596,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

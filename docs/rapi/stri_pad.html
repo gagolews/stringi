@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_pad.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_pad: Pad (Center/Left/Right Align) a String - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -393,30 +393,30 @@
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_pad_both</span><span class="p">(</span>
 <span class="w">  </span><span class="n">str</span><span class="p">,</span>
-<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="p">)),</span>
-<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">"width"</span><span class="p">)),</span>
+<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" "</span><span class="p">,</span>
 <span class="w">  </span><span class="n">use_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
 <span class="p">)</span>
 
 <span class="nf">stri_pad_left</span><span class="p">(</span>
 <span class="w">  </span><span class="n">str</span><span class="p">,</span>
-<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="p">)),</span>
-<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">"width"</span><span class="p">)),</span>
+<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" "</span><span class="p">,</span>
 <span class="w">  </span><span class="n">use_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
 <span class="p">)</span>
 
 <span class="nf">stri_pad_right</span><span class="p">(</span>
 <span class="w">  </span><span class="n">str</span><span class="p">,</span>
-<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="p">)),</span>
-<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">"width"</span><span class="p">)),</span>
+<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" "</span><span class="p">,</span>
 <span class="w">  </span><span class="n">use_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
 <span class="p">)</span>
 
 <span class="nf">stri_pad</span><span class="p">(</span>
 <span class="w">  </span><span class="n">str</span><span class="p">,</span>
-<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="p">)),</span>
-<span class="w">  </span><span class="n">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;left&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;right&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;both&quot;</span><span class="p">),</span>
-<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="m">0.9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">getOption</span><span class="p">(</span><span class="s">"width"</span><span class="p">)),</span>
+<span class="w">  </span><span class="n">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"left"</span><span class="p">,</span><span class="w"> </span><span class="s">"right"</span><span class="p">,</span><span class="w"> </span><span class="s">"both"</span><span class="p">),</span>
+<span class="w">  </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" "</span><span class="p">,</span>
 <span class="w">  </span><span class="n">use_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span>
 <span class="p">)</span>
 </pre></div>
@@ -474,20 +474,20 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_pad_left</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="o">=</span><span class="s">&#39;#&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;###stringi&quot;</span>
-<span></span><span class="nf">stri_pad_both</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="o">:</span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="o">=</span><span class="s">&#39;*&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;stringi*&quot;     &quot;*stringi*&quot;    &quot;*stringi**&quot;   &quot;**stringi**&quot;  &quot;**stringi***&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_pad_left</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="o">=</span><span class="s">'#'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "###stringi"</span>
+<span></span><span class="nf">stri_pad_both</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="o">:</span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="o">=</span><span class="s">'*'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "stringi*"     "*stringi*"    "*stringi**"   "**stringi**"  "**stringi***"</span>
 <span></span><span class="c1"># center on screen:</span>
-<span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad_both</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;the&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;string&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;processing&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;package&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="nf">getOption</span><span class="p">(</span><span class="s">&#39;width&#39;</span><span class="p">)</span><span class="o">*</span><span class="m">0.9</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&#39;\n&#39;</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad_both</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'the'</span><span class="p">,</span><span class="w"> </span><span class="s">'string'</span><span class="p">,</span><span class="w"> </span><span class="s">'processing'</span><span class="p">,</span><span class="w"> </span><span class="s">'package'</span><span class="p">),</span>
+<span class="w">   </span><span class="nf">getOption</span><span class="p">(</span><span class="s">'width'</span><span class="p">)</span><span class="o">*</span><span class="m">0.9</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">'\n'</span><span class="p">)</span>
 <span></span><span class="c1">##                                   the                                   </span>
 <span class="c1">##                                  string                                 </span>
 <span class="c1">##                                processing                               </span>
 <span class="c1">##                                 package</span>
-<span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad_both</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;\ud6c8\ubbfc\uc815\uc74c&#39;</span><span class="p">,</span><span class="w"> </span><span class="c1"># takes width into account</span>
-<span class="w">   </span><span class="nf">stri_trans_nfkd</span><span class="p">(</span><span class="s">&#39;\ud6c8\ubbfc\uc815\uc74c&#39;</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;abcd&#39;</span><span class="p">),</span>
-<span class="w">   </span><span class="n">width</span><span class="o">=</span><span class="m">10</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&#39;\n&#39;</span><span class="p">)</span>
+<span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad_both</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">'\ud6c8\ubbfc\uc815\uc74c'</span><span class="p">,</span><span class="w"> </span><span class="c1"># takes width into account</span>
+<span class="w">   </span><span class="nf">stri_trans_nfkd</span><span class="p">(</span><span class="s">'\ud6c8\ubbfc\uc815\uc74c'</span><span class="p">),</span><span class="w"> </span><span class="s">'abcd'</span><span class="p">),</span>
+<span class="w">   </span><span class="n">width</span><span class="o">=</span><span class="m">10</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">'\n'</span><span class="p">)</span>
 <span></span><span class="c1">##  훈민정음 </span>
 <span class="c1">##  훈민정음 </span>
 <span class="c1">##    abcd</span>
@@ -531,7 +531,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -572,9 +572,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

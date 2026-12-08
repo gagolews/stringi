@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/weave/collation.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Collation - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -386,7 +386,7 @@
           <section class="tex2jax_ignore mathjax_ignore" id="collation">
 <span id="sec-collator"></span><h1>Collation<a class="headerlink" href="#collation" title="Link to this heading">¶</a></h1>
 <blockquote>
-<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
+<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
 </div></blockquote>
 <p>Historically, the code-pointwise comparison had been used in most string
 comparison activities, especially when strings in ASCII (i.e., English)
@@ -447,7 +447,7 @@ using “<code class="docutils literal notranslate"><span class="pre">&#64;colla
 <p>As the number of supported locales is very high, here we’ll display
 only 5 randomly chosen ones:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">sample</span><span class="p">(</span><span class="nf">stri_locale_list</span><span class="p">(),</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
-<span class="c1">## [1] &quot;nl_CW&quot;      &quot;pt_CH&quot;      &quot;ff_Latn_SL&quot; &quot;en_PH&quot;      &quot;en_HK&quot;</span>
+<span class="c1">## [1] "nl_CW"      "pt_CH"      "ff_Latn_SL" "en_PH"      "en_HK"</span>
 </pre></div>
 </div>
 </section>
@@ -464,7 +464,7 @@ users typically download the pre-compiled versions of the package from
 CRAN. However, on various flavours of GNU/Linux and other Unix-based
 systems, the system <em>ICU</em> is used more eagerly<a class="footnote-reference brackets" href="#footsystemicu" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. To force building
 <em>ICU</em> from sources, we may call:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;stringi&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">configure.args</span><span class="o">=</span><span class="s">&quot;--disable-pkg-config&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"stringi"</span><span class="p">,</span><span class="w"> </span><span class="n">configure.args</span><span class="o">=</span><span class="s">"--disable-pkg-config"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Overall, if a requested service is unavailable in a given locale, the
@@ -480,7 +480,7 @@ current platform, and may be changed with <code class="docutils literal notransl
 the sporadic case of improper automatic locale detection.</p>
 <p>As we have stated in the introduction, in this paper we use:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_locale_get</span><span class="p">()</span>
-<span class="c1">## [1] &quot;en_AU&quot;</span>
+<span class="c1">## [1] "en_AU"</span>
 </pre></div>
 </div>
 <p>i.e., the Australian-English locale (which formats dates like “29
@@ -501,15 +501,15 @@ calling <code class="docutils literal notranslate"><span class="pre">%s==%</span
 negated versions, <code class="docutils literal notranslate"><span class="pre">%s!=%</span></code> and <code class="docutils literal notranslate"><span class="pre">stri_cmp_nequiv()</span></code>.</p>
 <p>In the example below, we have: a followed by ogonek (two code points) vs
 a with ogonek (single code point).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="s">&quot;a\u0328&quot;</span><span class="w"> </span><span class="o">%s==%</span><span class="w"> </span><span class="s">&quot;ą&quot;</span><span class="w">             </span><span class="c1"># a, ogonek == a with ogonek</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="s">"a\u0328"</span><span class="w"> </span><span class="o">%s==%</span><span class="w"> </span><span class="s">"ą"</span><span class="w">             </span><span class="c1"># a, ogonek == a with ogonek</span>
 <span class="c1">## [1] TRUE</span>
 </pre></div>
 </div>
 <p>There are also functions for removing and indicating duplicated elements
 in a character vector:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Gągolewski&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Gagolewski&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Ga\u0328golewski&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Gągolewski"</span><span class="p">,</span><span class="w"> </span><span class="s">"Gagolewski"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ga\u0328golewski"</span><span class="p">)</span>
 <span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;Gągolewski&quot; &quot;Gagolewski&quot;</span>
+<span class="c1">## [1] "Gągolewski" "Gagolewski"</span>
 <span class="nf">stri_duplicated</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># from_last=FALSE</span>
 <span class="c1">## [1] FALSE FALSE  TRUE</span>
 </pre></div>
@@ -527,17 +527,17 @@ a given input vector, <code class="docutils literal notranslate"><span class="pr
 ordering permutation, and <code class="docutils literal notranslate"><span class="pre">stri_rank()</span></code> ranks strings within a vector.</p>
 <p>For instance, here’s a comparison in the current default locale
 (Australian-English):</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="s">&quot;chaotic&quot;</span><span class="w"> </span><span class="o">%s&lt;%</span><span class="w"> </span><span class="s">&quot;hard&quot;</span><span class="w">  </span><span class="c1"># c &lt; h</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="s">"chaotic"</span><span class="w"> </span><span class="o">%s&lt;%</span><span class="w"> </span><span class="s">"hard"</span><span class="w">  </span><span class="c1"># c &lt; h</span>
 <span class="c1">## [1] TRUE</span>
 </pre></div>
 </div>
 <p>Similar comparison in Polish:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_cmp_lt</span><span class="p">(</span><span class="s">&quot;chłodny&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hardy&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;pl_PL&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># c &lt; h</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_cmp_lt</span><span class="p">(</span><span class="s">"chłodny"</span><span class="p">,</span><span class="w"> </span><span class="s">"hardy"</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"pl_PL"</span><span class="p">)</span><span class="w">  </span><span class="c1"># c &lt; h</span>
 <span class="c1">## [1] TRUE</span>
 </pre></div>
 </div>
 <p>And now for something completely different – the Slovak language:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_cmp_lt</span><span class="p">(</span><span class="s">&quot;chladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;sk_SK&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1"># ch &gt; h</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_cmp_lt</span><span class="p">(</span><span class="s">"chladný"</span><span class="p">,</span><span class="w"> </span><span class="s">"hladný"</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"sk_SK"</span><span class="p">)</span><span class="w"> </span><span class="c1"># ch &gt; h</span>
 <span class="c1">## [1] FALSE</span>
 </pre></div>
 </div>
@@ -547,18 +547,18 @@ comparison. In the example above, a contraction occurred: in Slovak, two
 code points “<code class="docutils literal notranslate"><span class="pre">ch</span></code>” are treated as a single entity and are sorted after
 “<code class="docutils literal notranslate"><span class="pre">h</span></code>”:</p>
 <p>Compare the ordering of Polish and Slovak words:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;chłodny&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hardy&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cichy&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cenny&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;pl_PL&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;cenny&quot;   &quot;chłodny&quot; &quot;cichy&quot;   &quot;hardy&quot;</span>
-<span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;cudný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;chladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;čudný&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;sk_SK&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;cudný&quot;   &quot;čudný&quot;   &quot;hladný&quot;  &quot;chladný&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"chłodny"</span><span class="p">,</span><span class="w"> </span><span class="s">"hardy"</span><span class="p">,</span><span class="w"> </span><span class="s">"cichy"</span><span class="p">,</span><span class="w"> </span><span class="s">"cenny"</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"pl_PL"</span><span class="p">)</span>
+<span class="c1">## [1] "cenny"   "chłodny" "cichy"   "hardy"</span>
+<span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"cudný"</span><span class="p">,</span><span class="w"> </span><span class="s">"chladný"</span><span class="p">,</span><span class="w"> </span><span class="s">"hladný"</span><span class="p">,</span><span class="w"> </span><span class="s">"čudný"</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"sk_SK"</span><span class="p">)</span>
+<span class="c1">## [1] "cudný"   "čudný"   "hladný"  "chladný"</span>
 </pre></div>
 </div>
 <p>An opposite situation is called an expansion:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">german_k_words</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;können&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;kondensieren&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;kochen&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;korrelieren&quot;</span><span class="p">)</span>
-<span class="nf">stri_sort</span><span class="p">(</span><span class="n">german_k_words</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;de_DE&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;kochen&quot;       &quot;kondensieren&quot; &quot;können&quot;       &quot;korrelieren&quot;</span>
-<span class="nf">stri_sort</span><span class="p">(</span><span class="n">german_k_words</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;de_DE@collation=phonebook&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;kochen&quot;       &quot;können&quot;       &quot;kondensieren&quot; &quot;korrelieren&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">german_k_words</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"können"</span><span class="p">,</span><span class="w"> </span><span class="s">"kondensieren"</span><span class="p">,</span><span class="w"> </span><span class="s">"kochen"</span><span class="p">,</span><span class="w"> </span><span class="s">"korrelieren"</span><span class="p">)</span>
+<span class="nf">stri_sort</span><span class="p">(</span><span class="n">german_k_words</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"de_DE"</span><span class="p">)</span>
+<span class="c1">## [1] "kochen"       "kondensieren" "können"       "korrelieren"</span>
+<span class="nf">stri_sort</span><span class="p">(</span><span class="n">german_k_words</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"de_DE@collation=phonebook"</span><span class="p">)</span>
+<span class="c1">## [1] "kochen"       "können"       "kondensieren" "korrelieren"</span>
 </pre></div>
 </div>
 <p>In the latter example, where we used the German phone-book order, <code class="docutils literal notranslate"><span class="pre">&quot;ö&quot;</span></code>
@@ -614,7 +614,7 @@ context) differences as negligible too.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">strength</span></code> option controls the Collator’s “attention to detail”. For
 instance, it can be used to make the ligature “ff” (U+FB00) compare
 equal to the two-letter sequence “ff”:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_cmp_equiv</span><span class="p">(</span><span class="s">&quot;\ufb00&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ff&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_cmp_equiv</span><span class="p">(</span><span class="s">"\ufb00"</span><span class="p">,</span><span class="w"> </span><span class="s">"ff"</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
 </pre></div>
 </div>
@@ -638,11 +638,11 @@ processing of Hiragana text.</p></li>
 <h3>Ignoring Case<a class="headerlink" href="#ignoring-case" title="Link to this heading">¶</a></h3>
 <p>Note which strings are deemed equivalent when
 considering different collation strengths:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;gro\u00df&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;gross&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;GROSS&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Gro\u00df&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Gross&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;GRO\u1e9e&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"gro\u00df"</span><span class="p">,</span><span class="w"> </span><span class="s">"gross"</span><span class="p">,</span><span class="w"> </span><span class="s">"GROSS"</span><span class="p">,</span><span class="w"> </span><span class="s">"Gro\u00df"</span><span class="p">,</span><span class="w"> </span><span class="s">"Gross"</span><span class="p">,</span><span class="w"> </span><span class="s">"GRO\u1e9e"</span><span class="p">)</span>
 <span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">)</span><span class="w">                  </span><span class="c1"># ß == ss, case insensitive</span>
-<span class="c1">## [1] &quot;groß&quot;</span>
+<span class="c1">## [1] "groß"</span>
 <span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">)</span><span class="w">                  </span><span class="c1"># ß != ss, case insensitive</span>
-<span class="c1">## [1] &quot;groß&quot;  &quot;gross&quot;</span>
+<span class="c1">## [1] "groß"  "gross"</span>
 </pre></div>
 </div>
 <p>Hence, strength equal to 1 takes only primary differences into account.
@@ -652,7 +652,7 @@ differences (case).</p>
 <p>Also, introducing an extra case level yields a case sensitive comparison
 that ignores secondary differences:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">case_level</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># ß == ss, case sensitive</span>
-<span class="c1">## [1] &quot;groß&quot;  &quot;GROSS&quot; &quot;Groß&quot;</span>
+<span class="c1">## [1] "groß"  "GROSS" "Groß"</span>
 </pre></div>
 </div>
 </section>
@@ -660,21 +660,21 @@ that ignores secondary differences:</p>
 <h3>Ignoring Some Punctuation<a class="headerlink" href="#ignoring-some-punctuation" title="Link to this heading">¶</a></h3>
 <p>Here are some effects of changing the <code class="docutils literal notranslate"><span class="pre">alternate_shifted</span></code> option, which
 allows for ignoring some punctuation marks:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;code point&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;code-point&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;codepoint&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CODE POINT&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CodePoint&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"code point"</span><span class="p">,</span><span class="w"> </span><span class="s">"code-point"</span><span class="p">,</span><span class="w"> </span><span class="s">"codepoint"</span><span class="p">,</span><span class="w"> </span><span class="s">"CODE POINT"</span><span class="p">,</span><span class="w"> </span><span class="s">"CodePoint"</span><span class="p">)</span>
 <span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">alternate_shifted</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># strength=3</span>
-<span class="c1">## [1] &quot;code point&quot; &quot;CODE POINT&quot; &quot;CodePoint&quot;</span>
+<span class="c1">## [1] "code point" "CODE POINT" "CodePoint"</span>
 </pre></div>
 </div>
 <p>Here, when <code class="docutils literal notranslate"><span class="pre">strength</span> <span class="pre">=</span> <span class="pre">3</span></code> is used (the default), punctuation
 differences are ignored, but the letter case is deemed significant.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">alternate_shifted</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">)</span>
-<span class="c1">## [1] &quot;code point&quot;</span>
+<span class="c1">## [1] "code point"</span>
 </pre></div>
 </div>
 <p>In this case, all strings are considered equivalent.</p>
 <p>Ignoring case but not punctuation yields:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">2</span><span class="p">)</span>
-<span class="c1">## [1] &quot;code point&quot; &quot;code-point&quot; &quot;codepoint&quot;</span>
+<span class="c1">## [1] "code point" "code-point" "codepoint"</span>
 </pre></div>
 </div>
 </section>
@@ -685,10 +685,10 @@ had been the default for all French locales) requires the word ordering
 with respect to the last accent difference. Such a behaviour can be
 applied either by setting the French-Canadian locale, or by passing the
 <code class="docutils literal notranslate"><span class="pre">french=TRUE</span></code> option to the Collator.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;cote&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;côte&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;coté&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;côté&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;fr_FR&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;cote&quot; &quot;coté&quot; &quot;côte&quot; &quot;côté&quot;</span>
-<span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;cote&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;côte&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;coté&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;côté&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;fr_CA&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1"># french=TRUE</span>
-<span class="c1">## [1] &quot;cote&quot; &quot;côte&quot; &quot;coté&quot; &quot;côté&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"cote"</span><span class="p">,</span><span class="w"> </span><span class="s">"côte"</span><span class="p">,</span><span class="w"> </span><span class="s">"coté"</span><span class="p">,</span><span class="w"> </span><span class="s">"côté"</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"fr_FR"</span><span class="p">)</span>
+<span class="c1">## [1] "cote" "coté" "côte" "côté"</span>
+<span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"cote"</span><span class="p">,</span><span class="w"> </span><span class="s">"côte"</span><span class="p">,</span><span class="w"> </span><span class="s">"coté"</span><span class="p">,</span><span class="w"> </span><span class="s">"côté"</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"fr_CA"</span><span class="p">)</span><span class="w"> </span><span class="c1"># french=TRUE</span>
+<span class="c1">## [1] "cote" "côte" "coté" "côté"</span>
 </pre></div>
 </div>
 </section>
@@ -698,9 +698,9 @@ applied either by setting the French-Canadian locale, or by passing the
 lexicographic ordering is used: the corresponding code points are being
 compared one by one, from left to right, and once a difference is
 detected, the result is returned immediately.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a11&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a99&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a10&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a100&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a9&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a2&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"a1"</span><span class="p">,</span><span class="w"> </span><span class="s">"a2"</span><span class="p">,</span><span class="w"> </span><span class="s">"a11"</span><span class="p">,</span><span class="w"> </span><span class="s">"a1"</span><span class="p">,</span><span class="w"> </span><span class="s">"a99"</span><span class="p">,</span><span class="w"> </span><span class="s">"a10"</span><span class="p">,</span><span class="w"> </span><span class="s">"a100"</span><span class="p">,</span><span class="w"> </span><span class="s">"a2"</span><span class="p">,</span><span class="w"> </span><span class="s">"a9"</span><span class="p">,</span><span class="w"> </span><span class="s">"a2"</span><span class="p">)</span>
 <span class="nf">stri_sort</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">##  [1] &quot;a1&quot;   &quot;a1&quot;   &quot;a10&quot;  &quot;a100&quot; &quot;a11&quot;  &quot;a2&quot;   &quot;a2&quot;   &quot;a2&quot;   &quot;a9&quot;   &quot;a99&quot;</span>
+<span class="c1">##  [1] "a1"   "a1"   "a10"  "a100" "a11"  "a2"   "a2"   "a2"   "a9"   "a99"</span>
 </pre></div>
 </div>
 <p>For example, <code class="docutils literal notranslate"><span class="pre">&quot;a99&quot;</span></code> is ordered after <code class="docutils literal notranslate"><span class="pre">&quot;a100&quot;</span></code>, because <code class="docutils literal notranslate"><span class="pre">&quot;a&quot;</span> <span class="pre">==</span> <span class="pre">&quot;a&quot;</span></code>
@@ -709,7 +709,7 @@ already different).</p>
 <p>Let us, however, note the effect of setting the <code class="docutils literal notranslate"><span class="pre">numeric</span></code> option on the
 sorting of strings that involves numbers:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sort</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">numeric</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
-<span class="c1">##  [1] &quot;a1&quot;   &quot;a1&quot;   &quot;a2&quot;   &quot;a2&quot;   &quot;a2&quot;   &quot;a9&quot;   &quot;a10&quot;  &quot;a11&quot;  &quot;a99&quot;  &quot;a100&quot;</span>
+<span class="c1">##  [1] "a1"   "a1"   "a2"   "a2"   "a2"   "a9"   "a10"  "a11"  "a99"  "a100"</span>
 </pre></div>
 </div>
 <p>However, the limitation is that only natural (nonnegative, integer)
@@ -768,9 +768,9 @@ their names ending with <code class="docutils literal notranslate"><span class="
 functions, they are more appropriate in natural language
 processing activities.</p>
 <p>For instance:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_detect_coll</span><span class="p">(</span><span class="s">&quot;Er ist so groß.&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;GROSS&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;de_AT&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_detect_coll</span><span class="p">(</span><span class="s">"Er ist so groß."</span><span class="p">,</span><span class="w"> </span><span class="s">"GROSS"</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"de_AT"</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
-<span class="nf">stri_detect_coll</span><span class="p">(</span><span class="s">&quot;On je chladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;chladny&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;sk_SK&quot;</span><span class="p">)</span>
+<span class="nf">stri_detect_coll</span><span class="p">(</span><span class="s">"On je chladný"</span><span class="p">,</span><span class="w"> </span><span class="s">"chladny"</span><span class="p">,</span><span class="w"> </span><span class="n">strength</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"sk_SK"</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
 </pre></div>
 </div>
@@ -828,7 +828,7 @@ file.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -880,9 +880,9 @@ file.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_count_boundaries.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_count_boundaries: Count the Number of Text Boundaries - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -449,17 +449,17 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&#39;The\u00a0above-mentioned    features are very useful. Spam, spam, eggs, bacon, and spam.&#39;</span>
-<span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;word&#39;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">'The\u00a0above-mentioned    features are very useful. Spam, spam, eggs, bacon, and spam.'</span>
+<span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'word'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 31</span>
-<span></span><span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;sentence&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'sentence'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 2</span>
-<span></span><span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;character&#39;</span><span class="p">)</span>
+<span></span><span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'character'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 83</span>
 <span></span><span class="nf">stri_count_words</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 13</span>
-<span></span><span class="n">test2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_trans_nfkd</span><span class="p">(</span><span class="s">&#39;\u03c0\u0153\u0119\u00a9\u00df\u2190\u2193\u2192&#39;</span><span class="p">)</span>
-<span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test2</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;character&#39;</span><span class="p">)</span>
+<span></span><span class="n">test2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_trans_nfkd</span><span class="p">(</span><span class="s">'\u03c0\u0153\u0119\u00a9\u00df\u2190\u2193\u2192'</span><span class="p">)</span>
+<span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">test2</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'character'</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 8</span>
 <span></span><span class="nf">stri_length</span><span class="p">(</span><span class="n">test2</span><span class="p">)</span>
 <span></span><span class="c1">## [1] 9</span>
@@ -505,7 +505,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -546,9 +546,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

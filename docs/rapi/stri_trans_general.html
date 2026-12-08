@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_trans_general.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_trans_general: General Text Transforms, Including Transliteration - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -455,42 +455,42 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;gro\u00df&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;latin-ascii&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;gross&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;latin-greek&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;στριγγι&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;latin-cyrillic&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;стринги&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;stringi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;upper&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># see stri_trans_toupper</span>
-<span></span><span class="c1">## [1] &quot;STRINGI&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;\u0104&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;nfd; lower&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># compound id; see stri_trans_nfd</span>
-<span></span><span class="c1">## [1] &quot;ą&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;Marek G\u0105golewski&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;pl-pl_FONIPA&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;marɛk ɡɔŋɡɔlɛfski&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;\u2620&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;any-name&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># character name</span>
-<span></span><span class="c1">## [1] &quot;\\N{SKULL AND CROSSBONES}&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;\\N{latin small letter a}&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;name-any&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># decode name</span>
-<span></span><span class="c1">## [1] &quot;a&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&#39;\u2620&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;hex/c&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># to hex</span>
-<span></span><span class="c1">## [1] &quot;\\u2620&quot;</span>
-<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&quot;\u201C\u2026\u201D \u0105\u015B\u0107\u017C&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s">&quot;NFKD; NFC; [^\\p{L}] latin-ascii&quot;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;\&quot;...\&quot; ąśćż&quot;</span>
-<span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;\uC885\uB85C\uAD6C \uC0AC\uC9C1\uB3D9&quot;</span>
-<span class="n">stringi</span><span class="o">::</span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hangul-Latin&quot;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;jonglogu sajigdong&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'gro\u00df'</span><span class="p">,</span><span class="w"> </span><span class="s">'latin-ascii'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "gross"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="s">'latin-greek'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "στριγγι"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="s">'latin-cyrillic'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "стринги"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'stringi'</span><span class="p">,</span><span class="w"> </span><span class="s">'upper'</span><span class="p">)</span><span class="w"> </span><span class="c1"># see stri_trans_toupper</span>
+<span></span><span class="c1">## [1] "STRINGI"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'\u0104'</span><span class="p">,</span><span class="w"> </span><span class="s">'nfd; lower'</span><span class="p">)</span><span class="w"> </span><span class="c1"># compound id; see stri_trans_nfd</span>
+<span></span><span class="c1">## [1] "ą"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'Marek G\u0105golewski'</span><span class="p">,</span><span class="w"> </span><span class="s">'pl-pl_FONIPA'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "marɛk ɡɔŋɡɔlɛfski"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'\u2620'</span><span class="p">,</span><span class="w"> </span><span class="s">'any-name'</span><span class="p">)</span><span class="w"> </span><span class="c1"># character name</span>
+<span></span><span class="c1">## [1] "\\N{SKULL AND CROSSBONES}"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'\\N{latin small letter a}'</span><span class="p">,</span><span class="w"> </span><span class="s">'name-any'</span><span class="p">)</span><span class="w"> </span><span class="c1"># decode name</span>
+<span></span><span class="c1">## [1] "a"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">'\u2620'</span><span class="p">,</span><span class="w"> </span><span class="s">'hex/c'</span><span class="p">)</span><span class="w"> </span><span class="c1"># to hex</span>
+<span></span><span class="c1">## [1] "\\u2620"</span>
+<span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">"\u201C\u2026\u201D \u0105\u015B\u0107\u017C"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"NFKD; NFC; [^\\p{L}] latin-ascii"</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "\"...\" ąśćż"</span>
+<span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"\uC885\uB85C\uAD6C \uC0AC\uC9C1\uB3D9"</span>
+<span class="n">stringi</span><span class="o">::</span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"Hangul-Latin"</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "jonglogu sajigdong"</span>
 <span></span><span class="c1"># Deviate from the ICU rules of romanisation of Korean,</span>
 <span class="c1"># see https://en.wikipedia.org/wiki/Romanization_of_Korean</span>
-<span class="n">id</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;</span>
+<span class="n">id</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"</span>
 <span class="s">    :: NFD;</span>
 <span class="s">    \u11A8 &gt; k;</span>
 <span class="s">    \u11AE &gt; t;</span>
 <span class="s">    \u11B8 &gt; p;</span>
 <span class="s">    \u1105 &gt; r;</span>
 <span class="s">    :: Hangul-Latin;</span>
-<span class="s">&quot;</span>
+<span class="s">"</span>
 <span class="n">stringi</span><span class="o">::</span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">rules</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;jongrogu sajikdong&quot;</span>
+<span></span><span class="c1">## [1] "jongrogu sajikdong"</span>
 </pre></div>
 </div>
 </section>
@@ -531,7 +531,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -573,9 +573,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

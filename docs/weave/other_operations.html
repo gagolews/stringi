@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/weave/other_operations.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Other Operations - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -386,7 +386,7 @@
           <section class="tex2jax_ignore mathjax_ignore" id="other-operations">
 <span id="sec-other"></span><h1>Other Operations<a class="headerlink" href="#other-operations" title="Link to this heading">¶</a></h1>
 <blockquote>
-<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
+<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
 </div></blockquote>
 <p>In the sequel, we cover the functions that deal with text boundary
 detection, random string generation, date/time formatting and parsing,
@@ -413,21 +413,21 @@ option in <code class="docutils literal notranslate"><span class="pre">stri_opts
 <code class="docutils literal notranslate"><span class="pre">stri_locate__boundaries()</span></code>, as well as their specialised versions:
 <code class="docutils literal notranslate"><span class="pre">stri_count_words()</span></code>, <code class="docutils literal notranslate"><span class="pre">stri_extract__words()</span></code>, and <code class="docutils literal notranslate"><span class="pre">stri_split_lines()</span></code>,
 amongst others. For example:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;The\u00a0above-mentioned    features are useful. &quot;</span><span class="w"> </span><span class="o">%s+%</span>
-<span class="w">  </span><span class="s">&quot;My hovercraft is full of eels, eggs, and spam.&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"The\u00a0above-mentioned    features are useful. "</span><span class="w"> </span><span class="o">%s+%</span>
+<span class="w">  </span><span class="s">"My hovercraft is full of eels, eggs, and spam."</span>
 </pre></div>
 </div>
 <p>Number of sentences:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;sentence&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_count_boundaries</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">"sentence"</span><span class="p">)</span>
 <span class="c1">## [1] 2</span>
 </pre></div>
 </div>
 <p>The list of all the words:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all_words</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;The&quot;        &quot;above&quot;      &quot;mentioned&quot;  &quot;features&quot;   &quot;are&quot;       </span>
-<span class="c1">##  [6] &quot;useful&quot;     &quot;My&quot;         &quot;hovercraft&quot; &quot;is&quot;         &quot;full&quot;      </span>
-<span class="c1">## [11] &quot;of&quot;         &quot;eels&quot;       &quot;eggs&quot;       &quot;and&quot;        &quot;spam&quot;</span>
+<span class="c1">##  [1] "The"        "above"      "mentioned"  "features"   "are"       </span>
+<span class="c1">##  [6] "useful"     "My"         "hovercraft" "is"         "full"      </span>
+<span class="c1">## [11] "of"         "eels"       "eggs"       "and"        "spam"</span>
 </pre></div>
 </div>
 </section>
@@ -436,14 +436,14 @@ amongst others. For example:</p>
 <p>The following functions can be used for pretty-printing character
 strings or text on the console, dynamically generating reports (e.g.,
 with <code class="docutils literal notranslate"><span class="pre">Sweave()</span></code> or <a class="reference external" href="https://yihui.org/knitr/"><em>knitr</em></a>
-<span id="id3">[<a class="reference internal" href="../z_bibliography.html#id35" title="Xie, Y. (2015).  Dynamic Documents with R and knitr. Chapman and Hall/CRC.">13</a>]</span>), or creating text files
+<span class="bibtex-citation" id="id3">[<a class="reference internal" href="../z_bibliography.html#id35" title="Xie, Y. (2015).  Dynamic Documents with R and knitr. Chapman and Hall/CRC.">13</a>]</span>), or creating text files
 (e.g., with <code class="docutils literal notranslate"><span class="pre">stri_write_lines()</span></code>; see <a class="reference internal" href="input_output.html#sec-read-lines"><span class="std std-ref">Reading and Writing Text Files</span></a>).</p>
 <section id="padding">
 <h3>Padding<a class="headerlink" href="#padding" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">stri_pad()</span></code> pads strings with some character so that they reach the
 desired widths (as in <code class="docutils literal notranslate"><span class="pre">stri_width()</span></code>). This can be used to centre,
 left-, or right-align a message when printed with, e.g., <code class="docutils literal notranslate"><span class="pre">cat()</span></code>.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad</span><span class="p">(</span><span class="s">&quot;SPAMITY SPAM&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="m">77</span><span class="p">,</span><span class="w"> </span><span class="n">side</span><span class="o">=</span><span class="s">&quot;both&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="o">=</span><span class="s">&quot;.&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_pad</span><span class="p">(</span><span class="s">"SPAMITY SPAM"</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="m">77</span><span class="p">,</span><span class="w"> </span><span class="n">side</span><span class="o">=</span><span class="s">"both"</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="o">=</span><span class="s">"."</span><span class="p">))</span>
 <span class="c1">## ................................SPAMITY SPAM.................................</span>
 </pre></div>
 </div>
@@ -452,9 +452,9 @@ left-, or right-align a message when printed with, e.g., <code class="docutils l
 <h3>Trimming<a class="headerlink" href="#trimming" title="Link to this heading">¶</a></h3>
 <p>A dual operation is that of trimming from the left or right side of
 strings:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;      spam, eggs, and lovely spam.\n&quot;</span>
-<span class="nf">stri_trim</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># side=&quot;both&quot;</span>
-<span class="c1">## [1] &quot;spam, eggs, and lovely spam.&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"      spam, eggs, and lovely spam.\n"</span>
+<span class="nf">stri_trim</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># side="both"</span>
+<span class="c1">## [1] "spam, eggs, and lovely spam."</span>
 </pre></div>
 </div>
 </section>
@@ -462,12 +462,12 @@ strings:</p>
 <h3>Word Wrapping<a class="headerlink" href="#word-wrapping" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">stri_wrap()</span></code> function splits each (possibly long) string in a
 character vector into chunks of at most a given width. By default, the
-dynamic word wrap algorithm <span id="id4">[<a class="reference internal" href="../z_bibliography.html#id22" title="Knuth, D.E. and Plass, M.F. (1981).  Breaking paragraphs into lines. Software: Practice and Experience, 11:1119–1184.">8</a>]</span> that minimises the raggedness
+dynamic word wrap algorithm <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../z_bibliography.html#id22" title="Knuth, D.E. and Plass, M.F. (1981).  Breaking paragraphs into lines. Software: Practice and Experience, 11:1119–1184.">8</a>]</span> that minimises the raggedness
 of the formatted text is used. However, there’s also an option
 (<code class="docutils literal notranslate"><span class="pre">cost_exponent=0</span></code>) to use the greedy alignment, for compatibility with
 the built-in <code class="docutils literal notranslate"><span class="pre">strwrap()</span></code>.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_rand_lipsum</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w">  </span><span class="c1"># random text paragraph</span>
-<span class="nf">cat</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="m">74</span><span class="p">,</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="n">exdent</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">prefix</span><span class="o">=</span><span class="s">&quot;&gt; &quot;</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;\n&quot;</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="nf">stri_wrap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="m">74</span><span class="p">,</span><span class="w"> </span><span class="n">indent</span><span class="o">=</span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="n">exdent</span><span class="o">=</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">prefix</span><span class="o">=</span><span class="s">"&gt; "</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">"\n"</span><span class="p">)</span>
 <span class="c1">## &gt;         Lorem ipsum dolor sit amet, quis donec pretium auctor, quis id.</span>
 <span class="c1">## &gt;     Mauris rhoncus donec amet egestas sagittis ipsum per. Sed, sociis</span>
 <span class="c1">## &gt;     amet. Aliquam fusce dictumst sed vehicula ultrices arcu. Eros,</span>
@@ -487,17 +487,17 @@ function. In particular, it enables formatting and padding based on
 character width, not just the number of code points. The function is
 also available as a binary operator <code class="docutils literal notranslate"><span class="pre">%s$%</span></code>, which is similar to Python’s
 <code class="docutils literal notranslate"><span class="pre">%</span></code> overloaded for objects of type <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_sprintf</span><span class="p">(</span><span class="s">&quot;[%6s]&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;abcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\u200b\u200b\u200bąß²€&quot;</span><span class="p">)),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;\n&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">cat</span><span class="p">(</span><span class="nf">stri_sprintf</span><span class="p">(</span><span class="s">"[%6s]"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"abcd"</span><span class="p">,</span><span class="w"> </span><span class="s">"\u200b\u200b\u200bąß²€"</span><span class="p">)),</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">"\n"</span><span class="p">)</span>
 <span class="c1">## [  abcd]</span>
 <span class="c1">## [  ​​​ąß²€]</span>
 </pre></div>
 </div>
 <p>The above guarantees that the two output strings are of at least width
 of 6 (plus the square brackets).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="s">&quot;value=&#39;%.4f&#39;&quot;</span><span class="w"> </span><span class="o">%s$%</span><span class="w"> </span><span class="kc">pi</span><span class="w">  </span><span class="c1"># equivalently: &quot;value=&#39;%.4f&#39;&quot; %s$% list(pi)</span>
-<span class="c1">## [1] &quot;value=&#39;3.1416&#39;&quot;</span>
-<span class="s">&quot;%s=&#39;%.*3$f&#39;&quot;</span><span class="w"> </span><span class="o">%s$%</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="s">&quot;pi&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">pi</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">)</span>
-<span class="c1">## [1] &quot;pi=&#39;3.1&#39;&quot;    &quot;pi=&#39;3.14&#39;&quot;   &quot;pi=&#39;3.142&#39;&quot;  &quot;pi=&#39;3.1416&#39;&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="s">"value='%.4f'"</span><span class="w"> </span><span class="o">%s$%</span><span class="w"> </span><span class="kc">pi</span><span class="w">  </span><span class="c1"># equivalently: "value='%.4f'" %s$% list(pi)</span>
+<span class="c1">## [1] "value='3.1416'"</span>
+<span class="s">"%s='%.*3$f'"</span><span class="w"> </span><span class="o">%s$%</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="s">"pi"</span><span class="p">,</span><span class="w"> </span><span class="kc">pi</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">)</span>
+<span class="c1">## [1] "pi='3.1'"    "pi='3.14'"   "pi='3.142'"  "pi='3.1416'"</span>
 </pre></div>
 </div>
 </section>
@@ -509,13 +509,13 @@ paragraphs (“placeholders” for real text), we have access to a function
 that generates sequences of characters uniformly sampled (with
 replacement) from a given set.</p>
 <p>For example, here are 5 random ACTG strings of lengths from 2 to 6:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_rand_strings</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[ACTG]&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;CT&quot;     &quot;CTT&quot;    &quot;AGTG&quot;   &quot;CTCGG&quot;  &quot;ATAACT&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_rand_strings</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">"[ACTG]"</span><span class="p">)</span>
+<span class="c1">## [1] "CT"     "CTT"    "AGTG"   "CTCGG"  "ATAACT"</span>
 </pre></div>
 </div>
 <p>Moreover:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_rand_strings</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;[\\p{script=Katakana}&amp;\\p{L}]&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;ﾐｮㇿ𛅧ｧｱヾㇷ&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_rand_strings</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="s">"[\\p{script=Katakana}&amp;\\p{L}]"</span><span class="p">)</span>
+<span class="c1">## [1] "ﾐｮㇿ𛅧ｧｱヾㇷ"</span>
 </pre></div>
 </div>
 <p>See <a class="reference internal" href="regular_expressions.html#sec-regexindividualchars"><span class="std std-ref">Matching Individual Characters</span></a> and
@@ -534,20 +534,20 @@ they can be more easily compared.</p>
 <p>Mapping to upper, lower, or title case is a language- and
 context-sensitive operation that can change the total number of code
 points in a string.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_toupper</span><span class="p">(</span><span class="s">&quot;groß&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;GROSS&quot;</span>
-<span class="nf">stri_trans_tolower</span><span class="p">(</span><span class="s">&quot;Iİ&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;tr_TR&quot;</span><span class="p">)</span><span class="w">               </span><span class="c1"># Turkish</span>
-<span class="c1">## [1] &quot;ıi&quot;</span>
-<span class="nf">stri_trans_totitle</span><span class="p">(</span><span class="s">&quot;ijsvrij yoghurt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;nl_NL&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># Dutch</span>
-<span class="c1">## [1] &quot;IJsvrij Yoghurt&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_toupper</span><span class="p">(</span><span class="s">"groß"</span><span class="p">)</span>
+<span class="c1">## [1] "GROSS"</span>
+<span class="nf">stri_trans_tolower</span><span class="p">(</span><span class="s">"Iİ"</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"tr_TR"</span><span class="p">)</span><span class="w">               </span><span class="c1"># Turkish</span>
+<span class="c1">## [1] "ıi"</span>
+<span class="nf">stri_trans_totitle</span><span class="p">(</span><span class="s">"ijsvrij yoghurt"</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"nl_NL"</span><span class="p">)</span><span class="w">  </span><span class="c1"># Dutch</span>
+<span class="c1">## [1] "IJsvrij Yoghurt"</span>
 </pre></div>
 </div>
 </section>
 <section id="mapping-between-specific-characters">
 <h3>Mapping Between Specific Characters<a class="headerlink" href="#mapping-between-specific-characters" title="Link to this heading">¶</a></h3>
 <p>When a fast 1-to-1 code point translation is required, we can call:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_char</span><span class="p">(</span><span class="s">&quot;GATAAATCTGGTCTTATTTCC&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ACGT&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;tgca&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;ctatttagaccagaataaagg&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_char</span><span class="p">(</span><span class="s">"GATAAATCTGGTCTTATTTCC"</span><span class="p">,</span><span class="w"> </span><span class="s">"ACGT"</span><span class="p">,</span><span class="w"> </span><span class="s">"tgca"</span><span class="p">)</span>
+<span class="c1">## [1] "ctatttagaccagaataaagg"</span>
 </pre></div>
 </div>
 <p>Here, “<code class="docutils literal notranslate"><span class="pre">A</span></code>”, “<code class="docutils literal notranslate"><span class="pre">C</span></code>”, “<code class="docutils literal notranslate"><span class="pre">G</span></code>”, and “<code class="docutils literal notranslate"><span class="pre">T</span></code>” is replaced with “<code class="docutils literal notranslate"><span class="pre">t</span></code>”, “<code class="docutils literal notranslate"><span class="pre">g</span></code>”,
@@ -559,16 +559,16 @@ points in a string.</p>
 transforms defined by <em>ICU</em>, whose catalogue can be browsed by calling
 <code class="docutils literal notranslate"><span class="pre">stri_trans_list()</span></code>.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">sample</span><span class="p">(</span><span class="nf">stri_trans_list</span><span class="p">(),</span><span class="w"> </span><span class="m">9</span><span class="p">)</span><span class="w">  </span><span class="c1"># a few random entries</span>
-<span class="c1">## [1] &quot;Any-und_FONIPA&quot; &quot;Any-FCD&quot;        &quot;Deva-Guru&quot;      &quot;yo-yo_BJ&quot;      </span>
-<span class="c1">## [5] &quot;Taml-Orya&quot;      &quot;Tamil-Arabic&quot;   &quot;hy-ar&quot;          &quot;de-ASCII&quot;      </span>
-<span class="c1">## [9] &quot;Any-Kana&quot;</span>
+<span class="c1">## [1] "Any-und_FONIPA" "Any-FCD"        "Deva-Guru"      "yo-yo_BJ"      </span>
+<span class="c1">## [5] "Taml-Orya"      "Tamil-Arabic"   "hy-ar"          "de-ASCII"      </span>
+<span class="c1">## [9] "Any-Kana"</span>
 </pre></div>
 </div>
 <p>In the example below, we apply a transliteration chain: we first convert
 to upper case, and then convert characters in the Latin script to
 ASCII.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">&quot;groß© żółć La Niña köszönöm&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;upper; latin-ascii&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;GROSS(C) ZOLC LA NINA KOSZONOM&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_trans_general</span><span class="p">(</span><span class="s">"groß© żółć La Niña köszönöm"</span><span class="p">,</span><span class="w"> </span><span class="s">"upper; latin-ascii"</span><span class="p">)</span>
+<span class="c1">## [1] "GROSS(C) ZOLC LA NINA KOSZONOM"</span>
 </pre></div>
 </div>
 <p>Custom rule-based transliteration is also supported
@@ -582,14 +582,14 @@ alphabets.</p>
 <p>In base R, dealing with temporal data in regional settings other than
 the current locale is somewhat difficult. For instance, many will find
 the task of parsing the following Polish date problematic:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;28 września 2021 r., godz. 17:17:32&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"28 września 2021 r., godz. 17:17:32"</span>
 </pre></div>
 </div>
 <p><em>stringi</em> connects to the <em>ICU</em> date and time services so that this
 becomes an easy exercise:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_datetime_parse</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;dd MMMM yyyy &#39;r., godz.&#39; HH:mm:ss&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;pl_PL&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tz</span><span class="o">=</span><span class="s">&quot;Europe/Warsaw&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;2021-09-28 17:17:32 CEST&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_datetime_parse</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"dd MMMM yyyy 'r., godz.' HH:mm:ss"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">"pl_PL"</span><span class="p">,</span><span class="w"> </span><span class="n">tz</span><span class="o">=</span><span class="s">"Europe/Warsaw"</span><span class="p">)</span>
+<span class="c1">## [1] "2021-09-28 17:17:32 CEST"</span>
 </pre></div>
 </div>
 <p>This function returns an object of class <code class="docutils literal notranslate"><span class="pre">POSIXct</span></code>, for compatibility
@@ -598,32 +598,32 @@ with base R. Note, however, that <em>ICU</em> uses its own format patterns
 For convenience, <code class="docutils literal notranslate"><span class="pre">strftime()</span></code>- and <code class="docutils literal notranslate"><span class="pre">strptime()</span></code>-like
 templates can be converted with <code class="docutils literal notranslate"><span class="pre">stri_datetime_fstr()</span></code>:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_datetime_parse</span><span class="p">(</span><span class="n">x</span><span class="p">,</span>
-<span class="w">  </span><span class="nf">stri_datetime_fstr</span><span class="p">(</span><span class="s">&quot;%d %B %Y r., godz. %H:%M:%S&quot;</span><span class="p">),</span>
-<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;pl_PL&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tz</span><span class="o">=</span><span class="s">&quot;Europe/Warsaw&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;2021-09-28 17:17:32 CEST&quot;</span>
+<span class="w">  </span><span class="nf">stri_datetime_fstr</span><span class="p">(</span><span class="s">"%d %B %Y r., godz. %H:%M:%S"</span><span class="p">),</span>
+<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">"pl_PL"</span><span class="p">,</span><span class="w"> </span><span class="n">tz</span><span class="o">=</span><span class="s">"Europe/Warsaw"</span><span class="p">)</span>
+<span class="c1">## [1] "2021-09-28 17:17:32 CEST"</span>
 </pre></div>
 </div>
 <p>Relative dates are also supported:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_datetime_format</span><span class="p">(</span>
-<span class="w">  </span><span class="nf">stri_datetime_add</span><span class="p">(</span><span class="nf">stri_datetime_now</span><span class="p">(),</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;day&quot;</span><span class="p">),</span><span class="w"> </span><span class="c1"># add 1 day to &#39;now&#39;</span>
-<span class="w">  </span><span class="s">&quot;datetime_relative_long&quot;</span><span class="p">,</span><span class="w">              </span><span class="c1"># full format, relative to &#39;now&#39;</span>
-<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;en_NZ&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tz</span><span class="o">=</span><span class="s">&quot;NZ&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;tomorrow at 5:14:20 pm NZDT&quot;</span>
+<span class="w">  </span><span class="nf">stri_datetime_add</span><span class="p">(</span><span class="nf">stri_datetime_now</span><span class="p">(),</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"day"</span><span class="p">),</span><span class="w"> </span><span class="c1"># add 1 day to 'now'</span>
+<span class="w">  </span><span class="s">"datetime_relative_long"</span><span class="p">,</span><span class="w">              </span><span class="c1"># full format, relative to 'now'</span>
+<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">"en_NZ"</span><span class="p">,</span><span class="w"> </span><span class="n">tz</span><span class="o">=</span><span class="s">"NZ"</span><span class="p">)</span>
+<span class="c1">## [1] "tomorrow at 5:14:20 pm NZDT"</span>
 </pre></div>
 </div>
 <p>For example, here’s how we can access different calendars:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_datetime_format</span><span class="p">(</span>
 <span class="w">  </span><span class="nf">stri_datetime_create</span><span class="p">(</span><span class="m">2020</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span>
-<span class="w">  </span><span class="s">&quot;date_long&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;@calendar=hebrew&quot;</span><span class="p">)</span>
-<span class="c1">##  [1] &quot;4 Tevet 5780&quot;    &quot;6 Shevat 5780&quot;   &quot;5 Adar 5780&quot;     &quot;7 Nisan 5780&quot;   </span>
-<span class="c1">##  [5] &quot;7 Iyar 5780&quot;     &quot;9 Sivan 5780&quot;    &quot;9 Tamuz 5780&quot;    &quot;11 Av 5780&quot;     </span>
-<span class="c1">##  [9] &quot;12 Elul 5780&quot;    &quot;13 Tishri 5781&quot;  &quot;14 Heshvan 5781&quot; &quot;15 Kislev 5781&quot;</span>
+<span class="w">  </span><span class="s">"date_long"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">"@calendar=hebrew"</span><span class="p">)</span>
+<span class="c1">##  [1] "4 Tevet 5780"    "6 Shevat 5780"   "5 Adar 5780"     "7 Nisan 5780"   </span>
+<span class="c1">##  [5] "7 Iyar 5780"     "9 Sivan 5780"    "9 Tamuz 5780"    "11 Av 5780"     </span>
+<span class="c1">##  [9] "12 Elul 5780"    "13 Tishri 5781"  "14 Heshvan 5781" "15 Kislev 5781"</span>
 <span class="nf">stri_datetime_format</span><span class="p">(</span>
 <span class="w">  </span><span class="nf">stri_datetime_create</span><span class="p">(</span><span class="m">2020</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">)),</span>
-<span class="w">  </span><span class="s">&quot;date_full&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;ja_JP@calendar=japanese&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;令和2年2月4日火曜日&quot; &quot;令和2年8月7日金曜日&quot;</span>
+<span class="w">  </span><span class="s">"date_full"</span><span class="p">,</span>
+<span class="w">  </span><span class="n">locale</span><span class="o">=</span><span class="s">"ja_JP@calendar=japanese"</span><span class="p">)</span>
+<span class="c1">## [1] "令和2年2月4日火曜日" "令和2年8月7日金曜日"</span>
 </pre></div>
 </div>
 <p>We have selected the Hebrew calendar within the English locale and
@@ -666,7 +666,7 @@ the Japanese calendar in the Japanese locale.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -715,9 +715,9 @@ the Japanese calendar in the Japanese locale.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

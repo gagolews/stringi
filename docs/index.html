@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/index.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="#">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -394,19 +394,19 @@ processing in any locale or character encoding.</p>
 <strong class="program">stringi</strong> fully supports a wide
 range of <a class="reference external" href="https://www.unicode.org/">Unicode</a> standards
 (see also <a class="reference external" href="https://www.youtube.com/watch?v=-n2nlPHEMG8">this video</a>).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s">&quot;\\p{Emoji}&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;歡迎 欢迎! Χαίρετε! Bienvenidos! 😃❤🌍&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam, spam, 🥓, 🍳, and spam&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_extract_all</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s">"\\p{Emoji}"</span><span class="p">,</span>
+<span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="s">"歡迎 欢迎! Χαίρετε! Bienvenidos! 😃❤🌍"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam, spam, 🥓, 🍳, and spam"</span><span class="p">))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;😃&quot; &quot;❤&quot;  &quot;🌍&quot;</span>
+<span class="c1">## [1] "😃" "❤"  "🌍"</span>
 <span class="c1">##</span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;🥓&quot; &quot;🍳&quot;</span>
+<span class="c1">## [1] "🥓" "🍳"</span>
 
-<span class="nf">stri_count_fixed</span><span class="p">(</span><span class="s">&quot;ACATGAACGGGTACACACTG&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ACA&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">overlap</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="nf">stri_count_fixed</span><span class="p">(</span><span class="s">"ACATGAACGGGTACACACTG"</span><span class="p">,</span><span class="w"> </span><span class="s">"ACA"</span><span class="p">,</span><span class="w"> </span><span class="n">overlap</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="c1">## [1] 3</span>
 
-<span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;cudný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;chladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hladný&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;čudný&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&quot;sk_SK&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;cudný&quot;   &quot;čudný&quot;   &quot;hladný&quot;  &quot;chladný&quot;</span>
+<span class="nf">stri_sort</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"cudný"</span><span class="p">,</span><span class="w"> </span><span class="s">"chladný"</span><span class="p">,</span><span class="w"> </span><span class="s">"hladný"</span><span class="p">,</span><span class="w"> </span><span class="s">"čudný"</span><span class="p">),</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">"sk_SK"</span><span class="p">)</span>
+<span class="c1">## [1] "cudný"   "čudný"   "hladný"  "chladný"</span>
 </pre></div>
 </div>
 <p><strong class="program">stringi</strong> comes with numerous functions related to data cleansing,
@@ -427,7 +427,7 @@ packages.</p>
 <img alt="https://cranlogs.r-pkg.org/badges/last-month/stringi" src="https://cranlogs.r-pkg.org/badges/last-month/stringi" />
 <p>You can obtain it from <a class="reference external" href="https://cran.r-project.org/package=stringi">CRAN</a>
 by calling:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;stringi&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"stringi"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong class="program">stringi</strong>’s source code is hosted on
@@ -448,7 +448,7 @@ a set of wrappers around <strong class="program">stringi</strong> with a base R-
 <p class="admonition-title">Note</p>
 <p>To learn more about R, check out Marek’s open-access (free!) textbook
 <a class="reference external" href="https://deepr.gagolewski.com/">Deep R Programming</a>
-<span id="id1">[<a class="reference internal" href="z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
 </div>
 <p><strong>Citation</strong>: Gagolewski M.,
 <strong class="program">stringi</strong>: Fast and portable character string processing in R,
@@ -511,7 +511,7 @@ a set of wrappers around <strong class="program">stringi</strong> with a base R-
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -526,9 +526,9 @@ a set of wrappers around <strong class="program">stringi</strong> with a base R-
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=32f5de64"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

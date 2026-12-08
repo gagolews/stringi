@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_split_boundaries.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_split_boundaries: Split a String at Text Boundaries - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -460,58 +460,58 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&#39;The\u00a0above-mentioned    features are very useful. &#39;</span><span class="w"> </span><span class="o">%s+%</span>
-<span class="w">   </span><span class="s">&#39;Spam, spam, eggs, bacon, and spam. 123 456 789&#39;</span>
-<span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;line&#39;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">'The\u00a0above-mentioned    features are very useful. '</span><span class="w"> </span><span class="o">%s+%</span>
+<span class="w">   </span><span class="s">'Spam, spam, eggs, bacon, and spam. 123 456 789'</span>
+<span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'line'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;The above-&quot;    &quot;mentioned    &quot; &quot;features &quot;     &quot;are &quot;         </span>
-<span class="c1">##  [5] &quot;very &quot;         &quot;useful. &quot;      &quot;Spam, &quot;        &quot;spam, &quot;       </span>
-<span class="c1">##  [9] &quot;eggs, &quot;        &quot;bacon, &quot;       &quot;and &quot;          &quot;spam. &quot;       </span>
-<span class="c1">## [13] &quot;123 &quot;          &quot;456 &quot;          &quot;789&quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;word&#39;</span><span class="p">)</span>
+<span class="c1">##  [1] "The above-"    "mentioned    " "features "     "are "         </span>
+<span class="c1">##  [5] "very "         "useful. "      "Spam, "        "spam, "       </span>
+<span class="c1">##  [9] "eggs, "        "bacon, "       "and "          "spam. "       </span>
+<span class="c1">## [13] "123 "          "456 "          "789"</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'word'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;The&quot;       &quot; &quot;         &quot;above&quot;     &quot;-&quot;         &quot;mentioned&quot; &quot;    &quot;     </span>
-<span class="c1">##  [7] &quot;features&quot;  &quot; &quot;         &quot;are&quot;       &quot; &quot;         &quot;very&quot;      &quot; &quot;        </span>
-<span class="c1">## [13] &quot;useful&quot;    &quot;.&quot;         &quot; &quot;         &quot;Spam&quot;      &quot;,&quot;         &quot; &quot;        </span>
-<span class="c1">## [19] &quot;spam&quot;      &quot;,&quot;         &quot; &quot;         &quot;eggs&quot;      &quot;,&quot;         &quot; &quot;        </span>
-<span class="c1">## [25] &quot;bacon&quot;     &quot;,&quot;         &quot; &quot;         &quot;and&quot;       &quot; &quot;         &quot;spam&quot;     </span>
-<span class="c1">## [31] &quot;.&quot;         &quot; &quot;         &quot;123&quot;       &quot; &quot;         &quot;456&quot;       &quot; &quot;        </span>
-<span class="c1">## [37] &quot;789&quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;word&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_none</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">##  [1] "The"       " "         "above"     "-"         "mentioned" "    "     </span>
+<span class="c1">##  [7] "features"  " "         "are"       " "         "very"      " "        </span>
+<span class="c1">## [13] "useful"    "."         " "         "Spam"      ","         " "        </span>
+<span class="c1">## [19] "spam"      ","         " "         "eggs"      ","         " "        </span>
+<span class="c1">## [25] "bacon"     ","         " "         "and"       " "         "spam"     </span>
+<span class="c1">## [31] "."         " "         "123"       " "         "456"       " "        </span>
+<span class="c1">## [37] "789"</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'word'</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_none</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;The&quot;       &quot;above&quot;     &quot;mentioned&quot; &quot;features&quot;  &quot;are&quot;       &quot;very&quot;     </span>
-<span class="c1">##  [7] &quot;useful&quot;    &quot;Spam&quot;      &quot;spam&quot;      &quot;eggs&quot;      &quot;bacon&quot;     &quot;and&quot;      </span>
-<span class="c1">## [13] &quot;spam&quot;      &quot;123&quot;       &quot;456&quot;       &quot;789&quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;word&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_none</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_letter</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">##  [1] "The"       "above"     "mentioned" "features"  "are"       "very"     </span>
+<span class="c1">##  [7] "useful"    "Spam"      "spam"      "eggs"      "bacon"     "and"      </span>
+<span class="c1">## [13] "spam"      "123"       "456"       "789"</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'word'</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_none</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_letter</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;123&quot; &quot;456&quot; &quot;789&quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;word&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_none</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_number</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "123" "456" "789"</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'word'</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_none</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">skip_word_number</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;The&quot;       &quot;above&quot;     &quot;mentioned&quot; &quot;features&quot;  &quot;are&quot;       &quot;very&quot;     </span>
-<span class="c1">##  [7] &quot;useful&quot;    &quot;Spam&quot;      &quot;spam&quot;      &quot;eggs&quot;      &quot;bacon&quot;     &quot;and&quot;      </span>
-<span class="c1">## [13] &quot;spam&quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;sentence&#39;</span><span class="p">)</span>
+<span class="c1">##  [1] "The"       "above"     "mentioned" "features"  "are"       "very"     </span>
+<span class="c1">##  [7] "useful"    "Spam"      "spam"      "eggs"      "bacon"     "and"      </span>
+<span class="c1">## [13] "spam"</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'sentence'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;The above-mentioned    features are very useful. &quot;</span>
-<span class="c1">## [2] &quot;Spam, spam, eggs, bacon, and spam. &quot;              </span>
-<span class="c1">## [3] &quot;123 456 789&quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;sentence&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">skip_sentence_sep</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="c1">## [1] "The above-mentioned    features are very useful. "</span>
+<span class="c1">## [2] "Spam, spam, eggs, bacon, and spam. "              </span>
+<span class="c1">## [3] "123 456 789"</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'sentence'</span><span class="p">,</span><span class="w"> </span><span class="n">skip_sentence_sep</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;The above-mentioned    features are very useful. &quot;</span>
-<span class="c1">## [2] &quot;Spam, spam, eggs, bacon, and spam. &quot;</span>
-<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;character&#39;</span><span class="p">)</span>
+<span class="c1">## [1] "The above-mentioned    features are very useful. "</span>
+<span class="c1">## [2] "Spam, spam, eggs, bacon, and spam. "</span>
+<span></span><span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="n">test</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'character'</span><span class="p">)</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">##  [1] &quot;T&quot; &quot;h&quot; &quot;e&quot; &quot; &quot; &quot;a&quot; &quot;b&quot; &quot;o&quot; &quot;v&quot; &quot;e&quot; &quot;-&quot; &quot;m&quot; &quot;e&quot; &quot;n&quot; &quot;t&quot; &quot;i&quot; &quot;o&quot; &quot;n&quot; &quot;e&quot; &quot;d&quot;</span>
-<span class="c1">## [20] &quot; &quot; &quot; &quot; &quot; &quot; &quot; &quot; &quot;f&quot; &quot;e&quot; &quot;a&quot; &quot;t&quot; &quot;u&quot; &quot;r&quot; &quot;e&quot; &quot;s&quot; &quot; &quot; &quot;a&quot; &quot;r&quot; &quot;e&quot; &quot; &quot; &quot;v&quot; &quot;e&quot;</span>
-<span class="c1">## [39] &quot;r&quot; &quot;y&quot; &quot; &quot; &quot;u&quot; &quot;s&quot; &quot;e&quot; &quot;f&quot; &quot;u&quot; &quot;l&quot; &quot;.&quot; &quot; &quot; &quot;S&quot; &quot;p&quot; &quot;a&quot; &quot;m&quot; &quot;,&quot; &quot; &quot; &quot;s&quot; &quot;p&quot;</span>
-<span class="c1">## [58] &quot;a&quot; &quot;m&quot; &quot;,&quot; &quot; &quot; &quot;e&quot; &quot;g&quot; &quot;g&quot; &quot;s&quot; &quot;,&quot; &quot; &quot; &quot;b&quot; &quot;a&quot; &quot;c&quot; &quot;o&quot; &quot;n&quot; &quot;,&quot; &quot; &quot; &quot;a&quot; &quot;n&quot;</span>
-<span class="c1">## [77] &quot;d&quot; &quot; &quot; &quot;s&quot; &quot;p&quot; &quot;a&quot; &quot;m&quot; &quot;.&quot; &quot; &quot; &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot; &quot; &quot;4&quot; &quot;5&quot; &quot;6&quot; &quot; &quot; &quot;7&quot; &quot;8&quot; &quot;9&quot;</span>
+<span class="c1">##  [1] "T" "h" "e" " " "a" "b" "o" "v" "e" "-" "m" "e" "n" "t" "i" "o" "n" "e" "d"</span>
+<span class="c1">## [20] " " " " " " " " "f" "e" "a" "t" "u" "r" "e" "s" " " "a" "r" "e" " " "v" "e"</span>
+<span class="c1">## [39] "r" "y" " " "u" "s" "e" "f" "u" "l" "." " " "S" "p" "a" "m" "," " " "s" "p"</span>
+<span class="c1">## [58] "a" "m" "," " " "e" "g" "g" "s" "," " " "b" "a" "c" "o" "n" "," " " "a" "n"</span>
+<span class="c1">## [77] "d" " " "s" "p" "a" "m" "." " " "1" "2" "3" " " "4" "5" "6" " " "7" "8" "9"</span>
 <span></span><span class="c1"># a filtered break iterator with the new ICU:</span>
-<span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="s">&#39;Mr. Jones and Mrs. Brown are very happy.</span>
-<span class="s">So am I, Prof. Smith.&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&#39;sentence&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">&#39;en_US@ss=standard&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># ICU &gt;= 56 only</span>
+<span class="nf">stri_split_boundaries</span><span class="p">(</span><span class="s">'Mr. Jones and Mrs. Brown are very happy.</span>
+<span class="s">So am I, Prof. Smith.'</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">'sentence'</span><span class="p">,</span><span class="w"> </span><span class="n">locale</span><span class="o">=</span><span class="s">'en_US@ss=standard'</span><span class="p">)</span><span class="w"> </span><span class="c1"># ICU &gt;= 56 only</span>
 <span></span><span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;Mr. Jones and Mrs. Brown are very happy.\n&quot;</span>
-<span class="c1">## [2] &quot;So am I, Prof. Smith.&quot;</span>
+<span class="c1">## [1] "Mr. Jones and Mrs. Brown are very happy.\n"</span>
+<span class="c1">## [2] "So am I, Prof. Smith."</span>
 </pre></div>
 </div>
 </section>
@@ -552,7 +552,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -593,9 +593,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

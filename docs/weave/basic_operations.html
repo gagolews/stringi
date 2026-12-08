@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/weave/basic_operations.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Basic String Operations - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -386,14 +386,14 @@
           <section class="tex2jax_ignore mathjax_ignore" id="basic-string-operations">
 <span id="sec-basic"></span><h1>Basic String Operations<a class="headerlink" href="#basic-string-operations" title="Link to this heading">¶</a></h1>
 <blockquote>
-<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
+<div><p>This tutorial is based on the <a class="reference external" href="https://dx.doi.org/10.18637/jss.v103.i02">paper on <em>stringi</em></a> that was published in the <em>Journal of Statistical Software</em>; see <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../z_bibliography.html#id3" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. DOI: 10.18637/jss.v103.i02.">2</a>]</span>. To learn more about R, check out Marek’s open-access (free!) textbook <a class="reference external" href="https://deepr.gagolewski.com/"><em>Deep R Programming</em></a> <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../z_bibliography.html#id4" title="Gagolewski, M. (2023).  Deep R Programming. Zenodo, Melbourne. ISBN 978-0-6455719-2-9. URL: https://deepr.gagolewski.com/, DOI: 10.5281/zenodo.7490464.">3</a>]</span>.</p>
 </div></blockquote>
 <section id="computing-length-and-width">
 <h2>Computing Length and Width<a class="headerlink" href="#computing-length-and-width" title="Link to this heading">¶</a></h2>
 <p>First, we shall review the functions related to determining the number of
 entities in each string.</p>
 <p>Let’s consider the following character vector:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;你好&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;\u200b\u200b\u200b&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_character_</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"你好"</span><span class="p">,</span><span class="w"> </span><span class="s">"\u200b\u200b\u200b"</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_character_</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">x</span></code> object consists of 5 character strings:</p>
@@ -416,7 +416,7 @@ is a missing (<code class="docutils literal notranslate"><span class="pre">NA</s
 is undefined as well.</p>
 <p>When formatting strings for display (e.g., in a report dynamically
 generated with <code class="docutils literal notranslate"><span class="pre">Sweave()</span></code> or
-<a class="reference external" href="https://yihui.org/knitr/"><em>knitr</em></a> <span id="id3">[<a class="reference internal" href="../z_bibliography.html#id35" title="Xie, Y. (2015).  Dynamic Documents with R and knitr. Chapman and Hall/CRC.">13</a>]</span>), a string’s width
+<a class="reference external" href="https://yihui.org/knitr/"><em>knitr</em></a> <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../z_bibliography.html#id35" title="Xie, Y. (2015).  Dynamic Documents with R and knitr. Chapman and Hall/CRC.">13</a>]</span>), a string’s width
 estimate may be more informative – an approximate number of text
 columns it will occupy when printed using a monospaced font. In
 particular, many Chinese, Japanese, Korean, and most emoji characters
@@ -435,9 +435,9 @@ concatenation.</p>
 <h3>Operator <code class="docutils literal notranslate"><span class="pre">%s+%</span></code><a class="headerlink" href="#operator-s" title="Link to this heading">¶</a></h3>
 <p>To join the corresponding strings in two character vectors, we may use
 the binary <code class="docutils literal notranslate"><span class="pre">%s+%</span></code> operator:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;tasty&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;delicious&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;yummy&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">)</span>
-<span class="n">x</span><span class="w"> </span><span class="o">%s+%</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">%s+%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;tasty spam&quot;      &quot;delicious bacon&quot; &quot;yummy spam&quot;      NA</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"tasty"</span><span class="p">,</span><span class="w"> </span><span class="s">"delicious"</span><span class="p">,</span><span class="w"> </span><span class="s">"yummy"</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="o">%s+%</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">%s+%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">)</span>
+<span class="c1">## [1] "tasty spam"      "delicious bacon" "yummy spam"      NA</span>
 </pre></div>
 </div>
 </section>
@@ -445,8 +445,8 @@ the binary <code class="docutils literal notranslate"><span class="pre">%s+%</sp
 <h3>Flattening<a class="headerlink" href="#flattening" title="Link to this heading">¶</a></h3>
 <p>The elements in a character vector can be joined (“aggregated”) to form
 a single string via a call to <code class="docutils literal notranslate"><span class="pre">stri_flatten()</span></code>:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_flatten</span><span class="p">(</span><span class="nf">stri_omit_na</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;tasty, delicious, yummy&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_flatten</span><span class="p">(</span><span class="nf">stri_omit_na</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">", "</span><span class="p">)</span>
+<span class="c1">## [1] "tasty, delicious, yummy"</span>
 </pre></div>
 </div>
 <p>Note that the token separator, given by the <code class="docutils literal notranslate"><span class="pre">collapse</span></code> argument,
@@ -456,8 +456,8 @@ defaults to the empty string.</p>
 <h3>Generalisation<a class="headerlink" href="#generalisation" title="Link to this heading">¶</a></h3>
 <p>Both the <code class="docutils literal notranslate"><span class="pre">%s+%</span></code> operator and the <code class="docutils literal notranslate"><span class="pre">stri_flatten()</span></code> function are
 generalised by <code class="docutils literal notranslate"><span class="pre">stri_join()</span></code> (alias: <code class="docutils literal notranslate"><span class="pre">stri_paste()</span></code>, <code class="docutils literal notranslate"><span class="pre">stri_c()</span></code>):</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;X&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Y&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Z&quot;</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># sep=&quot;&quot;, collapse=NULL</span>
-<span class="c1">## [1] &quot;X1a&quot; &quot;Y2a&quot; &quot;Z3a&quot; &quot;X4a&quot; &quot;Y5a&quot; &quot;Z6a&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"X"</span><span class="p">,</span><span class="w"> </span><span class="s">"Y"</span><span class="p">,</span><span class="w"> </span><span class="s">"Z"</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">)</span><span class="w">  </span><span class="c1"># sep="", collapse=NULL</span>
+<span class="c1">## [1] "X1a" "Y2a" "Z3a" "X4a" "Y5a" "Z6a"</span>
 </pre></div>
 </div>
 <p>By default, the <code class="docutils literal notranslate"><span class="pre">sep</span></code> argument, which controls how corresponding strings
@@ -465,32 +465,32 @@ are delimited, is set to the empty string (like in the base <code class="docutil
 but unlike in <code class="docutils literal notranslate"><span class="pre">paste()</span></code>). Moreover, <code class="docutils literal notranslate"><span class="pre">collapse</span></code> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, which means
 that the resulting outputs will not be joined to form a single string.
 This can be changed if need be:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;X&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Y&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Z&quot;</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;_&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;X_1_a, Y_2_a, Z_3_a, X_4_a, Y_5_a, Z_6_a&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"X"</span><span class="p">,</span><span class="w"> </span><span class="s">"Y"</span><span class="p">,</span><span class="w"> </span><span class="s">"Z"</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">"_"</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">", "</span><span class="p">)</span>
+<span class="c1">## [1] "X_1_a, Y_2_a, Z_3_a, X_4_a, Y_5_a, Z_6_a"</span>
 </pre></div>
 </div>
 <p>Note how the two (1st, 3rd) shorter vectors were recycled to match the
 longest (2nd) vector’s length. The latter was of numeric type, but it
 was implicitly coerced via a call to <code class="docutils literal notranslate"><span class="pre">as.character()</span></code>.</p>
 <p>More examples:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">pythons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Graham Chapman&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;John Cleese&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Terry Gilliam&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s">&quot;Eric Idle&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Terry Jones&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Michael Palin&quot;</span><span class="p">)</span>
-<span class="p">(</span><span class="n">pythons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="n">pythons</span><span class="p">,</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">pythons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Graham Chapman"</span><span class="p">,</span><span class="w"> </span><span class="s">"John Cleese"</span><span class="p">,</span><span class="w"> </span><span class="s">"Terry Gilliam"</span><span class="p">,</span>
+<span class="w">  </span><span class="s">"Eric Idle"</span><span class="p">,</span><span class="w"> </span><span class="s">"Terry Jones"</span><span class="p">,</span><span class="w"> </span><span class="s">"Michael Palin"</span><span class="p">)</span>
+<span class="p">(</span><span class="n">pythons</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_split_fixed</span><span class="p">(</span><span class="n">pythons</span><span class="p">,</span><span class="w"> </span><span class="s">" "</span><span class="p">,</span><span class="w"> </span><span class="n">simplify</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
 <span class="c1">##      [,1]      [,2]     </span>
-<span class="c1">## [1,] &quot;Graham&quot;  &quot;Chapman&quot;</span>
-<span class="c1">## [2,] &quot;John&quot;    &quot;Cleese&quot; </span>
-<span class="c1">## [3,] &quot;Terry&quot;   &quot;Gilliam&quot;</span>
-<span class="c1">## [4,] &quot;Eric&quot;    &quot;Idle&quot;   </span>
-<span class="c1">## [5,] &quot;Terry&quot;   &quot;Jones&quot;  </span>
-<span class="c1">## [6,] &quot;Michael&quot; &quot;Palin&quot;</span>
-<span class="nf">stri_join</span><span class="p">(</span><span class="n">pythons</span><span class="p">[,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="n">pythons</span><span class="p">[,</span><span class="w"> </span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;Chapman, Graham&quot; &quot;Cleese, John&quot;    &quot;Gilliam, Terry&quot;  &quot;Idle, Eric&quot;     </span>
-<span class="c1">## [5] &quot;Jones, Terry&quot;    &quot;Palin, Michael&quot;</span>
-<span class="nf">outer</span><span class="p">(</span><span class="kc">LETTERS</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">3</span><span class="p">],</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">stri_join</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;.&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># outer product</span>
+<span class="c1">## [1,] "Graham"  "Chapman"</span>
+<span class="c1">## [2,] "John"    "Cleese" </span>
+<span class="c1">## [3,] "Terry"   "Gilliam"</span>
+<span class="c1">## [4,] "Eric"    "Idle"   </span>
+<span class="c1">## [5,] "Terry"   "Jones"  </span>
+<span class="c1">## [6,] "Michael" "Palin"</span>
+<span class="nf">stri_join</span><span class="p">(</span><span class="n">pythons</span><span class="p">[,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="n">pythons</span><span class="p">[,</span><span class="w"> </span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">", "</span><span class="p">)</span>
+<span class="c1">## [1] "Chapman, Graham" "Cleese, John"    "Gilliam, Terry"  "Idle, Eric"     </span>
+<span class="c1">## [5] "Jones, Terry"    "Palin, Michael"</span>
+<span class="nf">outer</span><span class="p">(</span><span class="kc">LETTERS</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">3</span><span class="p">],</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">stri_join</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">"."</span><span class="p">)</span><span class="w">  </span><span class="c1"># outer product</span>
 <span class="c1">##      [,1]  [,2]  [,3]  [,4]  [,5] </span>
-<span class="c1">## [1,] &quot;A.1&quot; &quot;A.2&quot; &quot;A.3&quot; &quot;A.4&quot; &quot;A.5&quot;</span>
-<span class="c1">## [2,] &quot;B.1&quot; &quot;B.2&quot; &quot;B.3&quot; &quot;B.4&quot; &quot;B.5&quot;</span>
-<span class="c1">## [3,] &quot;C.1&quot; &quot;C.2&quot; &quot;C.3&quot; &quot;C.4&quot; &quot;C.5&quot;</span>
+<span class="c1">## [1,] "A.1" "A.2" "A.3" "A.4" "A.5"</span>
+<span class="c1">## [2,] "B.1" "B.2" "B.3" "B.4" "B.5"</span>
+<span class="c1">## [3,] "C.1" "C.2" "C.3" "C.4" "C.5"</span>
 </pre></div>
 </div>
 </section>
@@ -498,7 +498,7 @@ was implicitly coerced via a call to <code class="docutils literal notranslate">
 <h3>Duplicating<a class="headerlink" href="#duplicating" title="Link to this heading">¶</a></h3>
 <p>To duplicate given strings, we call <code class="docutils literal notranslate"><span class="pre">stri_dup()</span></code> or the <code class="docutils literal notranslate"><span class="pre">%s*%</span></code> operator:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_dup</span><span class="p">(</span><span class="kc">letters</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">],</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">)</span>
-<span class="c1">## [1] &quot;a&quot;     &quot;bb&quot;    &quot;ccc&quot;   &quot;dddd&quot;  &quot;eeeee&quot;</span>
+<span class="c1">## [1] "a"     "bb"    "ccc"   "dddd"  "eeeee"</span>
 </pre></div>
 </div>
 <p>The above is synonymous with <code class="docutils literal notranslate"><span class="pre">letters[1:5]</span> <span class="pre">%s*%</span> <span class="pre">1:5</span></code>.</p>
@@ -507,11 +507,11 @@ was implicitly coerced via a call to <code class="docutils literal notranslate">
 <h3>Within-List Joining<a class="headerlink" href="#within-list-joining" title="Link to this heading">¶</a></h3>
 <p>There is also a convenience function that applies <code class="docutils literal notranslate"><span class="pre">stri_flatten()</span></code> on
 each character vector in a given list:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">words</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sausage&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;eggs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">))</span>
-<span class="nf">stri_join_list</span><span class="p">(</span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># collapse=NULL</span>
-<span class="c1">## [1] &quot;spam, bacon, sausage, spam&quot; &quot;eggs, spam&quot;</span>
-<span class="nf">stri_join_list</span><span class="p">(</span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;;\n&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;spam, bacon, sausage, spam;\neggs, spam&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">words</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sausage"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"eggs"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">))</span>
+<span class="nf">stri_join_list</span><span class="p">(</span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">", "</span><span class="p">)</span><span class="w">  </span><span class="c1"># collapse=NULL</span>
+<span class="c1">## [1] "spam, bacon, sausage, spam" "eggs, spam"</span>
+<span class="nf">stri_join_list</span><span class="p">(</span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">";\n"</span><span class="p">)</span>
+<span class="c1">## [1] "spam, bacon, sausage, spam;\neggs, spam"</span>
 </pre></div>
 </div>
 <p>This way, a list of character vectors can be converted to a character
@@ -529,22 +529,22 @@ particular sequences of code points in given strings.</p>
 the square-bracket operator<a class="footnote-reference brackets" href="#footsubset" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> with an index vector consisting of
 either non-negative integers, negative integers, or logical values<a class="footnote-reference brackets" href="#footnames" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
 <p>For example, here is how to select specific elements in a vector:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;buckwheat&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"buckwheat"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">)</span>
 <span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">3</span><span class="p">]</span><span class="w">                           </span><span class="c1"># from 1st to 3rd string</span>
-<span class="c1">## [1] &quot;spam&quot;      &quot;buckwheat&quot; &quot;&quot;</span>
+<span class="c1">## [1] "spam"      "buckwheat" ""</span>
 <span class="n">x</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">x</span><span class="p">))]</span><span class="w">               </span><span class="c1"># 1st and last</span>
-<span class="c1">## [1] &quot;spam&quot;  &quot;bacon&quot;</span>
+<span class="c1">## [1] "spam"  "bacon"</span>
 </pre></div>
 </div>
 <p>Exclusion of elements at specific positions can be performed like:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">[</span><span class="m">-1</span><span class="p">]</span><span class="w">                            </span><span class="c1"># all but 1st</span>
-<span class="c1">## [1] &quot;buckwheat&quot; &quot;&quot;          NA          &quot;bacon&quot;</span>
+<span class="c1">## [1] "buckwheat" ""          NA          "bacon"</span>
 </pre></div>
 </div>
 <p>Filtering based on a logical vector can be used to extract strings
 fulfilling desired criteria:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">[</span><span class="o">!</span><span class="nf">stri_isempty</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
-<span class="c1">## [1] &quot;spam&quot;      &quot;buckwheat&quot; &quot;bacon&quot;</span>
+<span class="c1">## [1] "spam"      "buckwheat" "bacon"</span>
 </pre></div>
 </div>
 </section>
@@ -553,16 +553,16 @@ fulfilling desired criteria:</p>
 <p>A character vector is, in its very essence, a sequence of sequences
 of code points. To extract specific substrings from each string in a
 collection, we can use the <code class="docutils literal notranslate"><span class="pre">stri_sub()</span></code> function.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam, egg, spam, spam, bacon, and spam&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam, egg, spam, spam, bacon, and spam"</span>
 <span class="nf">stri_sub</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="m">18</span><span class="p">)</span><span class="w">             </span><span class="c1"># from 18th code point to end</span>
-<span class="c1">## [1] &quot;spam, bacon, and spam&quot;</span>
+<span class="c1">## [1] "spam, bacon, and spam"</span>
 <span class="nf">stri_sub</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="o">=</span><span class="m">15</span><span class="p">)</span><span class="w">      </span><span class="c1"># from 12th to 15th code point (inclusive)</span>
-<span class="c1">## [1] &quot;spam&quot;</span>
+<span class="c1">## [1] "spam"</span>
 </pre></div>
 </div>
 <p>Negative indices count from the end of a string.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sub</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="m">-15</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">5</span><span class="p">)</span><span class="w">  </span><span class="c1"># 5 code points from 15th last</span>
-<span class="c1">## [1] &quot;bacon&quot;</span>
+<span class="c1">## [1] "bacon"</span>
 </pre></div>
 </div>
 </section>
@@ -572,17 +572,17 @@ collection, we can use the <code class="docutils literal notranslate"><span clas
 in handy. It extracts multiple (possibly different) substrings from all
 the strings provided:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stri_sub_all</span><span class="p">(</span>
-<span class="w">              </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w">     </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sorghum&quot;</span><span class="p">),</span>
+<span class="w">              </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w">     </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sorghum"</span><span class="p">),</span>
 <span class="w">  </span><span class="n">from</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="m">-3</span><span class="p">,</span><span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)),</span>
 <span class="w">  </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w">           </span><span class="m">3</span><span class="p">,</span><span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))))</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;s&quot; &quot;a&quot; &quot;m&quot;</span>
+<span class="c1">## [1] "s" "a" "m"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;con&quot;</span>
+<span class="c1">## [1] "con"</span>
 <span class="c1">## </span>
 <span class="c1">## [[3]]</span>
-<span class="c1">## [1] &quot;orgh&quot; &quot;ghu&quot;</span>
+<span class="c1">## [1] "orgh" "ghu"</span>
 </pre></div>
 </div>
 <p>As the number of substrings to extract from each string might vary, the
@@ -593,17 +593,17 @@ length-4 and -3 substrings starting at, respectively, the 2nd and 4th
 code point of <code class="docutils literal notranslate"><span class="pre">x[3]</span></code> (where <code class="docutils literal notranslate"><span class="pre">x</span></code> denotes the subsetted vector).</p>
 <p>Recall that the strings may all be concatenated by means of the
 aforementioned <code class="docutils literal notranslate"><span class="pre">stri_join_list()</span></code> function.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;s, a, m&quot;   &quot;con&quot;       &quot;orgh, ghu&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">", "</span><span class="p">)</span>
+<span class="c1">## [1] "s, a, m"   "con"       "orgh, ghu"</span>
 </pre></div>
 </div>
 <p>There is also a more flexible version of the built-in <code class="docutils literal notranslate"><span class="pre">simplify2array()</span></code>
 function whose aim is to convert such lists to matrices.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">by_row</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">fill</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n_min</span><span class="o">=</span><span class="m">5</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="n">by_row</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">fill</span><span class="o">=</span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">n_min</span><span class="o">=</span><span class="m">5</span><span class="p">)</span>
 <span class="c1">##      [,1]   [,2]  [,3] [,4] [,5]</span>
-<span class="c1">## [1,] &quot;s&quot;    &quot;a&quot;   &quot;m&quot;  &quot;&quot;   &quot;&quot;  </span>
-<span class="c1">## [2,] &quot;con&quot;  &quot;&quot;    &quot;&quot;   &quot;&quot;   &quot;&quot;  </span>
-<span class="c1">## [3,] &quot;orgh&quot; &quot;ghu&quot; &quot;&quot;   &quot;&quot;   &quot;&quot;</span>
+<span class="c1">## [1,] "s"    "a"   "m"  ""   ""  </span>
+<span class="c1">## [2,] "con"  ""    ""   ""   ""  </span>
+<span class="c1">## [3,] "orgh" "ghu" ""   ""   ""</span>
 </pre></div>
 </div>
 </section>
@@ -620,7 +620,7 @@ end ones. Such matrices are generated, amongst others, by the
 <span class="c1">## [2,]   12 15</span>
 <span class="c1">## [3,]   18 21</span>
 <span class="nf">stri_sub</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">from_to</span><span class="p">)</span>
-<span class="c1">## [1] &quot;spam&quot; &quot;spam&quot; &quot;spam&quot;</span>
+<span class="c1">## [1] "spam" "spam" "spam"</span>
 </pre></div>
 </div>
 <p>Another example (the recycling rule):</p>
@@ -630,20 +630,20 @@ end ones. Such matrices are generated, amongst others, by the
 <span class="c1">## [2,]    3    4</span>
 <span class="c1">## [3,]    5    6</span>
 <span class="c1">## [4,]    7    8</span>
-<span class="nf">stri_sub</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;abcdefgh&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ijklmnop&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">from_to</span><span class="p">)</span>
-<span class="c1">## [1] &quot;ab&quot; &quot;kl&quot; &quot;ef&quot; &quot;op&quot;</span>
+<span class="nf">stri_sub</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"abcdefgh"</span><span class="p">,</span><span class="w"> </span><span class="s">"ijklmnop"</span><span class="p">),</span><span class="w"> </span><span class="n">from_to</span><span class="p">)</span>
+<span class="c1">## [1] "ab" "kl" "ef" "op"</span>
 </pre></div>
 </div>
 <p>Due to recycling, this has extracted elements at positions 1:2 from the
 1st string, at 3:4 from the 2nd one, 5:6 from the 1st, and 7:8 from the
 2nd again.</p>
 <p>Note the difference between the above output and the following one:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sub_all</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;abcdefgh&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ijklmnop&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">from_to</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sub_all</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"abcdefgh"</span><span class="p">,</span><span class="w"> </span><span class="s">"ijklmnop"</span><span class="p">),</span><span class="w"> </span><span class="n">from_to</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;ab&quot; &quot;cd&quot; &quot;ef&quot; &quot;gh&quot;</span>
+<span class="c1">## [1] "ab" "cd" "ef" "gh"</span>
 <span class="c1">## </span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;ij&quot; &quot;kl&quot; &quot;mn&quot; &quot;op&quot;</span>
+<span class="c1">## [1] "ij" "kl" "mn" "op"</span>
 </pre></div>
 </div>
 <p>This time, we extract four identical sections from the two
@@ -657,12 +657,12 @@ chunk size.</p>
 <h3>Permuting Code Points<a class="headerlink" href="#permuting-code-points" title="Link to this heading">¶</a></h3>
 <p>Somewhat related to the above are different ways to construct various
 permutations (possibly with replacement) of code points in a string:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span><span class="nf">stri_sub_all</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">1</span><span class="p">))</span>
-<span class="c1">## [1] &quot;mapas&quot;</span>
-<span class="nf">stri_rand_shuffle</span><span class="p">(</span><span class="s">&quot;bacon&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># random order</span>
-<span class="c1">## [1] &quot;anobc&quot;</span>
-<span class="nf">stri_reverse</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">)</span><span class="w">        </span><span class="c1"># reverse order</span>
-<span class="c1">## [1] &quot;maps&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_join_list</span><span class="p">(</span><span class="nf">stri_sub_all</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">1</span><span class="p">))</span>
+<span class="c1">## [1] "mapas"</span>
+<span class="nf">stri_rand_shuffle</span><span class="p">(</span><span class="s">"bacon"</span><span class="p">)</span><span class="w">  </span><span class="c1"># random order</span>
+<span class="c1">## [1] "anobc"</span>
+<span class="nf">stri_reverse</span><span class="p">(</span><span class="s">"spam"</span><span class="p">)</span><span class="w">        </span><span class="c1"># reverse order</span>
+<span class="c1">## [1] "maps"</span>
 </pre></div>
 </div>
 </section>
@@ -670,9 +670,9 @@ permutations (possibly with replacement) of code points in a string:</p>
 <h3>Replacing Substrings<a class="headerlink" href="#replacing-substrings" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">stri_sub_replace()</span></code> returns a version of a character vector with some
 chunks replaced by other strings:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sub_replace</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;abcde&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ABCDE&quot;</span><span class="p">),</span>
-<span class="w">  </span><span class="n">from</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">replacement</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;X&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;uvw&quot;</span><span class="p">))</span>
-<span class="c1">## [1] &quot;aXcde&quot;  &quot;ABCuvw&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sub_replace</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"abcde"</span><span class="p">,</span><span class="w"> </span><span class="s">"ABCDE"</span><span class="p">),</span>
+<span class="w">  </span><span class="n">from</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">replacement</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"X"</span><span class="p">,</span><span class="w"> </span><span class="s">"uvw"</span><span class="p">))</span>
+<span class="c1">## [1] "aXcde"  "ABCuvw"</span>
 </pre></div>
 </div>
 <p>The above replaced “<code class="docutils literal notranslate"><span class="pre">b</span></code>” (the length-1 substring starting at index 2 of
@@ -681,11 +681,11 @@ of the 2nd string) with “<code class="docutils literal notranslate"><span clas
 <p>Similarly, <code class="docutils literal notranslate"><span class="pre">stri_sub_replace_all()</span></code> replaces multiple substrings within
 each string in a character vector:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">stri_sub_replace_all</span><span class="p">(</span>
-<span class="w">                   </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;abcde&quot;</span><span class="p">,</span><span class="w">  </span><span class="s">&quot;ABCDE&quot;</span><span class="p">),</span>
+<span class="w">                   </span><span class="nf">c</span><span class="p">(</span><span class="s">"abcde"</span><span class="p">,</span><span class="w">  </span><span class="s">"ABCDE"</span><span class="p">),</span>
 <span class="w">  </span><span class="n">from</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w">    </span><span class="m">3</span><span class="p">,</span><span class="w">   </span><span class="m">6</span><span class="p">)),</span>
 <span class="w">  </span><span class="n">length</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="w">  </span><span class="m">1</span><span class="p">,</span><span class="w">      </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w">    </span><span class="m">2</span><span class="p">,</span><span class="w">   </span><span class="m">0</span><span class="p">)),</span>
-<span class="w">  </span><span class="n">replacement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="w">  </span><span class="s">&quot;Z&quot;</span><span class="p">,</span><span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;uu&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;v&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;wwww&quot;</span><span class="p">)))</span>
-<span class="c1">## [1] &quot;aZcZe&quot;      &quot;uuABvEwwww&quot;</span>
+<span class="w">  </span><span class="n">replacement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="w">  </span><span class="s">"Z"</span><span class="p">,</span><span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="s">"uu"</span><span class="p">,</span><span class="w"> </span><span class="s">"v"</span><span class="p">,</span><span class="w"> </span><span class="s">"wwww"</span><span class="p">)))</span>
+<span class="c1">## [1] "aZcZe"      "uuABvEwwww"</span>
 </pre></div>
 </div>
 <p>Note how we have obtained the insertion of new content at the start and
@@ -695,20 +695,20 @@ the end of the 2nd input.</p>
 <h3>Replacing Substrings In-Place<a class="headerlink" href="#replacing-substrings-in-place" title="Link to this heading">¶</a></h3>
 <p>The corresponding replacement functions modify a character vector
 in-place:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam, egg, spam, spam, bacon, and spam&quot;</span>
-<span class="nf">stri_sub</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="w">  </span><span class="c1"># in-place replacement, egg → spam</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam, egg, spam, spam, bacon, and spam"</span>
+<span class="nf">stri_sub</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam"</span><span class="w">  </span><span class="c1"># in-place replacement, egg → spam</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w">                            </span><span class="c1"># y has changed</span>
-<span class="c1">## [1] &quot;spam, spam, spam, spam, bacon, and spam&quot;</span>
+<span class="c1">## [1] "spam, spam, spam, spam, bacon, and spam"</span>
 </pre></div>
 </div>
 <p>Note that the state of <code class="docutils literal notranslate"><span class="pre">y</span></code> has changed so that the substring
 of length 3 starting at the 7th code point was replaced by a length-4
 content.</p>
 <p>Many replacements within a single string are also possible:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;aa bb cc&quot;</span>
-<span class="nf">stri_sub_all</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;BB&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CCC&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"aa bb cc"</span>
+<span class="nf">stri_sub_all</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"BB"</span><span class="p">,</span><span class="w"> </span><span class="s">"CCC"</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w">                            </span><span class="c1"># y has changed</span>
-<span class="c1">## [1] &quot;A BB CCC&quot;</span>
+<span class="c1">## [1] "A BB CCC"</span>
 </pre></div>
 </div>
 <p>This has replaced 3 length-2 chunks within <code class="docutils literal notranslate"><span class="pre">y</span></code> with new content.</p>
@@ -768,7 +768,7 @@ vector is also possible.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -820,9 +820,9 @@ vector is also possible.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>

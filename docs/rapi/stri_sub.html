@@ -7,10 +7,10 @@
         <link rel="canonical" href="https://stringi.gagolewski.com/rapi/stri_sub.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/stringi.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/stringi.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>stri_sub: Extract a Substring From or Replace a Substring In a Character Vector - R Package stringi</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1981fb80" />
     
@@ -202,7 +202,7 @@
 <a class="sidebar-brand" href="../index.html">stringi</a>
 </span>
 <div class="sidebar-brand">
-1.8.9
+1.8.9.9001
 </div>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -478,25 +478,25 @@
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam, spam, bacon, and spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;eggs and spam&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam, spam, bacon, and spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"eggs and spam"</span><span class="p">)</span>
 <span class="nf">stri_sub</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">from</span><span class="o">=</span><span class="m">-4</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;spam&quot; &quot;spam&quot;</span>
+<span></span><span class="c1">## [1] "spam" "spam"</span>
 <span></span><span class="nf">stri_sub</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">from</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">))</span>
-<span></span><span class="c1">## [1] &quot;spam, spam&quot; &quot;eggs&quot;</span>
-<span></span><span class="p">(</span><span class="nf">stri_sub</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&#39;stringi&#39;</span><span class="p">)</span>
-<span></span><span class="c1">## [1] &quot;stringi&quot;</span>
-<span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&#39;12 3456 789&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;abc&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;&#39;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;667&#39;</span><span class="p">)</span>
-<span class="nf">stri_sub</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_first_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;[0-9]+&#39;</span><span class="p">))</span><span class="w"> </span><span class="c1"># see stri_extract_first</span>
-<span></span><span class="c1">## [1] &quot;12&quot;  NA    NA    NA    &quot;667&quot;</span>
-<span></span><span class="nf">stri_sub</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_last_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;[0-9]+&#39;</span><span class="p">))</span><span class="w">  </span><span class="c1"># see stri_extract_last</span>
-<span></span><span class="c1">## [1] &quot;789&quot; NA    NA    NA    &quot;667&quot;</span>
-<span></span><span class="nf">stri_sub_replace</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_first_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;[0-9]+&#39;</span><span class="p">),</span>
-<span class="w">    </span><span class="n">omit_na</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">replacement</span><span class="o">=</span><span class="s">&#39;***&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># see stri_replace_first</span>
-<span></span><span class="c1">## [1] &quot;*** 3456 789&quot; &quot;abc&quot;          &quot;&quot;             NA             &quot;***&quot;</span>
-<span></span><span class="nf">stri_sub_replace</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_last_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;[0-9]+&#39;</span><span class="p">),</span>
-<span class="w">    </span><span class="n">omit_na</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">replacement</span><span class="o">=</span><span class="s">&#39;***&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1"># see stri_replace_last</span>
-<span></span><span class="c1">## [1] &quot;12 3456 ***&quot; &quot;abc&quot;         &quot;&quot;            NA            &quot;***&quot;</span>
-<span></span><span class="c1">## Not run: x |&gt; stri_sub_replace(1, 5, replacement=&#39;new_substring&#39;)</span>
+<span></span><span class="c1">## [1] "spam, spam" "eggs"</span>
+<span></span><span class="p">(</span><span class="nf">stri_sub</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">'stringi'</span><span class="p">)</span>
+<span></span><span class="c1">## [1] "stringi"</span>
+<span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">'12 3456 789'</span><span class="p">,</span><span class="w"> </span><span class="s">'abc'</span><span class="p">,</span><span class="w"> </span><span class="s">''</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">'667'</span><span class="p">)</span>
+<span class="nf">stri_sub</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_first_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">'[0-9]+'</span><span class="p">))</span><span class="w"> </span><span class="c1"># see stri_extract_first</span>
+<span></span><span class="c1">## [1] "12"  NA    NA    NA    "667"</span>
+<span></span><span class="nf">stri_sub</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_last_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">'[0-9]+'</span><span class="p">))</span><span class="w">  </span><span class="c1"># see stri_extract_last</span>
+<span></span><span class="c1">## [1] "789" NA    NA    NA    "667"</span>
+<span></span><span class="nf">stri_sub_replace</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_first_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">'[0-9]+'</span><span class="p">),</span>
+<span class="w">    </span><span class="n">omit_na</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">replacement</span><span class="o">=</span><span class="s">'***'</span><span class="p">)</span><span class="w"> </span><span class="c1"># see stri_replace_first</span>
+<span></span><span class="c1">## [1] "*** 3456 789" "abc"          ""             NA             "***"</span>
+<span></span><span class="nf">stri_sub_replace</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">stri_locate_last_regex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">'[0-9]+'</span><span class="p">),</span>
+<span class="w">    </span><span class="n">omit_na</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">replacement</span><span class="o">=</span><span class="s">'***'</span><span class="p">)</span><span class="w"> </span><span class="c1"># see stri_replace_last</span>
+<span></span><span class="c1">## [1] "12 3456 ***" "abc"         ""            NA            "***"</span>
+<span></span><span class="c1">## Not run: x |&gt; stri_sub_replace(1, 5, replacement='new_substring')</span>
 </pre></div>
 </div>
 </section>
@@ -537,7 +537,7 @@
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T10:42:15+0200.
+              Last updated on 2026-12-08T10:51:49+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -578,9 +578,9 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=32f5de64"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../_static/documentation_options.js?v=a2111fdd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     </body>
 </html>
