@@ -3,6 +3,7 @@
 \name{stri_opts_collator}
 \alias{stri_opts_collator}
 \alias{stri_coll}
+\alias{stri_opts_coll}
 \title{Generate a List with Collator Settings}
 \usage{
 stri_opts_collator(
@@ -18,6 +19,18 @@ stri_opts_collator(
 )
 
 stri_coll(
+  locale = NULL,
+  strength = 3L,
+  alternate_shifted = FALSE,
+  french = FALSE,
+  uppercase_first = NA,
+  case_level = FALSE,
+  normalization = FALSE,
+  normalisation = normalization,
+  numeric = FALSE
+)
+
+stri_opts_coll(
   locale = NULL,
   strength = 3L,
   alternate_shifted = FALSE,

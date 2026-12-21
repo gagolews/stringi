@@ -49,6 +49,9 @@ expect_equivalent(stri_cmp(NA, "dupa2"), NA_integer_)
 expect_equivalent(stri_cmp("dupa100", "dupa1000"), -1)
 expect_equivalent(stri_cmp("dupa10000", "dupa1000"), 1)
 expect_equivalent(stri_cmp("dupa100", "dupa2", numeric = TRUE), 1)
+expect_identical(stringi::stri_opts_coll, stri_opts_collator)
+expect_identical(stri_cmp("dupa100", "dupa2",
+    opts_collator = stri_opts_coll(numeric = TRUE)), 1L)
 expect_equivalent(stri_cmp("above mentioned", "above-mentioned"), -1)
 expect_equivalent(stri_cmp("above mentioned", "above-mentioned", alternate_shifted = TRUE, locale="en"),
     0)

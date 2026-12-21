@@ -141,6 +141,11 @@ stri_opts_collator <- function(
 stri_coll <- stri_opts_collator
 
 
+#' @rdname stri_opts_collator
+#' @export
+stri_opts_coll <- stri_opts_collator
+
+
 #' @title
 #' Generate a List with Regex Matcher Settings
 #'
