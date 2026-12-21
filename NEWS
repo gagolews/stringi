@@ -3,6 +3,8 @@
 
 ## 1.8.9.9xxx (under development)
 
+* [NEW FEATURE] #446: `stri_opts_coll` is an alias for `stri_opts_collator`.
+
 * [BUGFIX] `stri_unique` no longer returns corrupted strings: the CHARSXPs
     it gathered were not protected from garbage collection.  This affected
     inputs whose elements had to be re-encoded (e.g., latin-1) as well as
