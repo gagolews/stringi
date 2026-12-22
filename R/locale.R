@@ -94,14 +94,18 @@
 #'
 #' Each locale-sensitive function in \pkg{stringi}
 #' selects the current default locale if an empty string or \code{NULL}
-#' is provided as its \code{locale} argument. Default locales are available
+#' is provided as its \code{locale} argument. It also uses the default
+#' when ICU canonicalizes the locale identifier to an empty string, as
+#' with \code{"root"} and \code{"und"}.
+#'
+#' Default locales are available
 #' to all the functions; initially, the system locale on that platform is used,
 #' but it may be changed by calling \code{\link{stri_locale_set}}.
 #'
 #' Your program should avoid changing the default locale.
-#' All locale-sensitive functions may request
-#' any desired locale per-call (by specifying the \code{locale} argument),
-#' i.e., without referencing to the default locale.
+#' To choose a locale independently of the current default, specify it
+#' in the \code{locale} argument, for example \code{"C"} or
+#' \code{"en_US_POSIX"}.
 #' During many tests, however, we did not observe any improper
 #' behavior of \pkg{stringi} while using a modified default locale.
 #'
